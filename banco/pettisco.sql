@@ -1,4 +1,4 @@
--- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Linux (x86_64)
+-- MariaDB dump 10.19  Distrib 10.4.32-MariaDB, for Win64 (AMD64)
 --
 -- Host: localhost    Database: pettisco
 -- ------------------------------------------------------
@@ -38,7 +38,7 @@ CREATE TABLE `agendamentos` (
   CONSTRAINT `fk_agendamento_pet` FOREIGN KEY (`id_pet`) REFERENCES `pet` (`id_pet`),
   CONSTRAINT `fk_agendamento_servico` FOREIGN KEY (`id_servico`) REFERENCES `servico` (`id_servico`),
   CONSTRAINT `fk_agendamento_user` FOREIGN KEY (`id_user`) REFERENCES `user` (`id_user`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -47,6 +47,7 @@ CREATE TABLE `agendamentos` (
 
 LOCK TABLES `agendamentos` WRITE;
 /*!40000 ALTER TABLE `agendamentos` DISABLE KEYS */;
+INSERT INTO `agendamentos` VALUES (1,NULL,NULL,'2026-11-25','08:00:00',1,NULL),(2,NULL,NULL,'2026-11-25','10:00:00',1,NULL),(3,NULL,NULL,'2026-11-25','12:00:00',1,NULL),(4,NULL,NULL,'2026-11-25','14:00:00',2,NULL),(5,NULL,NULL,'2026-11-25','16:00:00',1,NULL),(6,NULL,NULL,'2026-11-26','08:00:00',1,NULL),(7,NULL,NULL,'2026-11-26','10:00:00',1,NULL),(8,NULL,NULL,'2026-11-26','12:00:00',1,NULL),(9,NULL,NULL,'2026-11-26','14:00:00',1,NULL),(10,NULL,NULL,'2026-11-26','16:00:00',1,NULL),(11,NULL,NULL,'2026-11-27','08:00:00',1,NULL);
 /*!40000 ALTER TABLE `agendamentos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -119,6 +120,32 @@ LOCK TABLES `convite_adm` WRITE;
 /*!40000 ALTER TABLE `convite_adm` DISABLE KEYS */;
 INSERT INTO `convite_adm` VALUES (1,'3abc879c','860.313.520-79',3,4,'2026-11-22 15:14:55','2026-12-31 23:59:59','2026-11-22 12:22:43',NULL);
 /*!40000 ALTER TABLE `convite_adm` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cupom`
+--
+
+DROP TABLE IF EXISTS `cupom`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `cupom` (
+  `id_cupom` int(11) NOT NULL AUTO_INCREMENT,
+  `texto_cupom` varchar(40) DEFAULT NULL,
+  `tipo_desconto` enum('percentual','fixo') NOT NULL,
+  `valor_desconto` decimal(10,2) NOT NULL,
+  `ativo` tinyint(1) DEFAULT 1,
+  PRIMARY KEY (`id_cupom`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cupom`
+--
+
+LOCK TABLES `cupom` WRITE;
+/*!40000 ALTER TABLE `cupom` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cupom` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -220,16 +247,16 @@ CREATE TABLE `pet` (
   `nome` varchar(255) NOT NULL,
   `id_especie` int(11) DEFAULT NULL,
   `id_raca` int(11) DEFAULT NULL,
-  `foto_pet_url` varchar(255) NOT NULL,
+  `foto_pet_url` varchar(255) DEFAULT NULL,
   `peso` decimal(5,2) DEFAULT NULL,
   PRIMARY KEY (`id_pet`),
   KEY `fk_pet_user` (`id_user`),
   KEY `fk_pet_especie` (`id_especie`),
   KEY `fk_pet_raca` (`id_raca`),
   CONSTRAINT `fk_pet_especie` FOREIGN KEY (`id_especie`) REFERENCES `especie` (`id_especie`),
-  CONSTRAINT `fk_pet_raca` FOREIGN KEY (`id_raca`) REFERENCES `raca` (`id_raca`),
-  CONSTRAINT `fk_pet_user` FOREIGN KEY (`id_user`) REFERENCES `user` (`id_user`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  CONSTRAINT `fk_pet_raca` FOREIGN KEY (`id_raca`) REFERENCES `raca` (`id_raca`) ON UPDATE CASCADE,
+  CONSTRAINT `fk_pet_user` FOREIGN KEY (`id_user`) REFERENCES `user` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -238,6 +265,7 @@ CREATE TABLE `pet` (
 
 LOCK TABLES `pet` WRITE;
 /*!40000 ALTER TABLE `pet` DISABLE KEYS */;
+INSERT INTO `pet` VALUES (11,1,'robson',1,4,'img/perfil/pet/foto_pet_11_user_3.jpg',10.00),(12,5,'Tofu',1,NULL,NULL,30.00),(14,3,'Haroldo',4,NULL,'img/perfil/pet/foto_pet_Haroldo_user_3.jpg',5.00);
 /*!40000 ALTER TABLE `pet` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -284,6 +312,7 @@ CREATE TABLE `produtos` (
   `id_categoria` int(11) DEFAULT NULL,
   `img_url` varchar(255) DEFAULT NULL,
   `ativo` tinyint(1) NOT NULL DEFAULT 1,
+  `resumo_descricao` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id_produto`),
   KEY `fk_produto_categoria` (`id_categoria`),
   CONSTRAINT `fk_produto_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `categoria` (`id_categoria`),
@@ -298,7 +327,7 @@ CREATE TABLE `produtos` (
 
 LOCK TABLES `produtos` WRITE;
 /*!40000 ALTER TABLE `produtos` DISABLE KEYS */;
-INSERT INTO `produtos` VALUES (1,'Ração Premium Cães Adultos 10kg','Ração completa para cães adultos de todos os portes.',45,189.90,125.00,'Ração',1,NULL,1),(2,'Ração Filhotes Frango 3kg','Alimento balanceado para cães filhotes.',30,79.90,48.00,'Ração',1,NULL,1),(3,'Bola de Borracha Resistente','Bola de borracha para brincadeiras e exercícios.',80,24.90,9.50,'Brinquedo',2,NULL,1),(4,'Mordedor de Corda Colorido','Brinquedo de corda para cães de pequeno e médio porte.',60,19.90,7.00,'Brinquedo',2,NULL,1),(5,'Shampoo Neutro para Cães 500ml','Shampoo suave para limpeza e higiene de cães.',35,29.90,12.50,'Higiene',3,NULL,1),(6,'Coleira Ajustável Azul','Coleira confortável com regulagem de tamanho.',50,39.90,15.00,'Acessório',4,NULL,1),(7,'Ração Premium Gatos Castrados 3kg','Ração balanceada para gatos adultos castrados.',40,119.90,78.00,'Ração',5,NULL,1),(8,'Sachê de Frango para Gatos 85g','Alimento úmido sabor frango para gatos adultos.',120,5.90,2.80,'Alimento Úmido',5,NULL,1),(9,'Arranhador de Papelão','Arranhador compacto para gatos.',25,49.90,21.00,'Brinquedo',6,NULL,1),(10,'Varinha com Penas para Gatos','Brinquedo interativo para estimular a atividade física.',70,17.90,5.50,'Brinquedo',6,NULL,1),(11,'Areia Sanitária 4kg','Areia absorvente para caixas sanitárias de gatos.',55,32.90,17.00,'Higiene',7,NULL,1),(12,'Cama Redonda para Gatos','Cama macia e confortável para descanso.',20,89.90,43.00,'Acessório',8,NULL,1),(13,'Ração para Coelhos 1kg','Alimento extrusado para coelhos domésticos.',30,34.90,18.00,'Ração',9,NULL,1),(14,'Feno Natural para Coelhos 500g','Feno natural para alimentação de coelhos.',35,22.90,10.00,'Alimento',9,NULL,1),(15,'Comedouro Cerâmico para Coelhos','Comedouro resistente e fácil de higienizar.',18,35.90,14.00,'Acessório',10,NULL,1),(16,'Mix de Sementes para Hamsters 500g','Mistura de grãos e sementes para hamsters.',40,18.90,8.00,'Alimento',11,NULL,1),(17,'Roda de Exercícios para Hamsters','Roda para estimular exercícios físicos.',25,45.90,19.00,'Acessório',12,NULL,1),(18,'Mistura de Sementes para Aves 1kg','Mistura de sementes para aves domésticas.',45,24.90,11.00,'Alimento',13,NULL,1),(19,'Balanço de Madeira para Aves','Brinquedo suspenso para aves de pequeno porte.',22,29.90,12.00,'Brinquedo',14,NULL,1),(20,'Poleiro Natural para Aves','Poleiro de madeira para gaiolas.',30,19.90,7.50,'Acessório',15,NULL,1);
+INSERT INTO `produtos` VALUES (2,'Ração Filhotes Frango 3kg','Alimento balanceado para cães filhotes.',30,79.90,48.00,'Ração',1,'img/produtos/Ração Filhotes Frango 3kg.jpg',1,'comida gostosa para seu pet'),(3,'Bola de Borracha Resistente','Bola de borracha para brincadeiras e exercícios.',80,24.90,9.50,'Brinquedo',2,NULL,1,NULL),(4,'Mordedor de Corda Colorido','Brinquedo de corda para cães de pequeno e médio porte.',60,19.90,7.00,'Brinquedo',2,NULL,1,NULL),(5,'Shampoo Neutro para Cães 500ml','Shampoo suave para limpeza e higiene de cães.',35,29.90,12.50,'Higiene',3,NULL,1,NULL),(6,'Coleira Ajustável Azul','Coleira confortável com regulagem de tamanho.',50,39.90,15.00,'Acessório',4,NULL,1,NULL),(7,'Ração Premium Gatos Castrados 3kg','Ração balanceada para gatos adultos castrados.',40,119.90,78.00,'Ração',5,NULL,1,NULL),(8,'Sachê de Frango para Gatos 85g','Alimento úmido sabor frango para gatos adultos.',120,5.90,2.80,'Alimento Úmido',5,NULL,1,NULL),(9,'Arranhador de Papelão','Arranhador compacto para gatos.',25,49.90,21.00,'Brinquedo',6,NULL,1,NULL),(10,'Varinha com Penas para Gatos','Brinquedo interativo para estimular a atividade física.',70,17.90,5.50,'Brinquedo',6,NULL,1,NULL),(11,'Areia Sanitária 4kg','Areia absorvente para caixas sanitárias de gatos.',55,32.90,17.00,'Higiene',7,NULL,1,NULL),(12,'Cama Redonda para Gatos','Cama macia e confortável para descanso.',20,89.90,43.00,'Acessório',8,NULL,1,NULL),(13,'Ração para Coelhos 1kg','Alimento extrusado para coelhos domésticos.',30,34.90,18.00,'Ração',9,NULL,1,NULL),(14,'Feno Natural para Coelhos 500g','Feno natural para alimentação de coelhos.',35,22.90,10.00,'Alimento',9,NULL,1,NULL),(15,'Comedouro Cerâmico para Coelhos','Comedouro resistente e fácil de higienizar.',18,35.90,14.00,'Acessório',10,NULL,1,NULL),(16,'Mix de Sementes para Hamsters 500g','Mistura de grãos e sementes para hamsters.',40,18.90,8.00,'Alimento',11,NULL,1,NULL),(17,'Roda de Exercícios para Hamsters','Roda para estimular exercícios físicos.',25,45.90,19.00,'Acessório',12,NULL,1,NULL),(18,'Mistura de Sementes para Aves 1kg','Mistura de sementes para aves domésticas.',45,24.90,11.00,'Alimento',13,NULL,1,NULL),(19,'Balanço de Madeira para Aves','Brinquedo suspenso para aves de pequeno porte.',22,29.90,12.00,'Brinquedo',14,NULL,1,NULL),(20,'Poleiro Natural para Aves','Poleiro de madeira para gaiolas.',30,19.90,7.50,'Acessório',15,NULL,1,NULL);
 /*!40000 ALTER TABLE `produtos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -317,7 +346,7 @@ CREATE TABLE `raca` (
   PRIMARY KEY (`id_raca`),
   KEY `fk_raca_especie` (`id_especie`),
   KEY `fk_raca_porte` (`id_porte`),
-  CONSTRAINT `fk_raca_especie` FOREIGN KEY (`id_especie`) REFERENCES `especie` (`id_especie`),
+  CONSTRAINT `fk_raca_especie` FOREIGN KEY (`id_especie`) REFERENCES `especie` (`id_especie`) ON UPDATE CASCADE,
   CONSTRAINT `fk_raca_porte` FOREIGN KEY (`id_porte`) REFERENCES `porte` (`id_porte`)
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -344,7 +373,7 @@ CREATE TABLE `servico` (
   `nome_servico` varchar(255) NOT NULL,
   `descricao` text DEFAULT NULL,
   PRIMARY KEY (`id_servico`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -353,6 +382,7 @@ CREATE TABLE `servico` (
 
 LOCK TABLES `servico` WRITE;
 /*!40000 ALTER TABLE `servico` DISABLE KEYS */;
+INSERT INTO `servico` VALUES (2,'Banho','banho completo com secagem');
 /*!40000 ALTER TABLE `servico` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -374,7 +404,7 @@ CREATE TABLE `user` (
   `criado_em` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id_user`),
   UNIQUE KEY `cpf` (`cpf`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -383,7 +413,7 @@ CREATE TABLE `user` (
 
 LOCK TABLES `user` WRITE;
 /*!40000 ALTER TABLE `user` DISABLE KEYS */;
-INSERT INTO `user` VALUES (1,'Caio Barile','adm@adm.adm','12345678909','$2y$10$LTjWeueJYoWtrtB3OghDh.HvffKfS84KVr6B5o6x1Q2B61nADdRAa',NULL,0,'2026-11-20 20:17:20'),(2,'Murillo Barboza de Oliveira','murillo.oliveira212@gmail.com','453.973.164-58','$2y$10$7MMYR9wLKm0/elPiRwarmOwXs3gdYCVpVOo9yB3PYvanyAUsssmKi',NULL,0,'2026-11-21 15:01:41'),(3,'Adm Supremo','admsupremo@adm.com','676.676.676-67','$2y$10$FMVa4/0ELDUdCzHjZ6SzQu24Vmp8Xrx2QgP1/UMeXUYcZkADcsLk6',NULL,1,'2026-11-21 19:04:21'),(4,'Miguel Campos','miguel@gmail.com','860.313.520-79','$2y$10$yAq36O3jnqDAeMnIj0vkue7GcM0/qz6Ltmq9IBwTgpFlnOVC66j8u',NULL,1,'2026-11-22 15:22:43'),(5,'Gabriel Viado','gabriel@gmail.com','525.751.902-07','$2y$10$jRT8hBnm.V5oCfwCb4ltce..fp2JIIuGcGv0s.5nngu1RjvVFgg46',NULL,0,'2026-11-22 15:27:02');
+INSERT INTO `user` VALUES (1,'Caio Barile','adm@adm.adm','12345678909','$2y$10$LTjWeueJYoWtrtB3OghDh.HvffKfS84KVr6B5o6x1Q2B61nADdRAa',NULL,0,'2026-11-20 20:17:20'),(2,'Murillo Barboza de Oliveira','murillo.oliveira212@gmail.com','453.973.164-58','$2y$10$7MMYR9wLKm0/elPiRwarmOwXs3gdYCVpVOo9yB3PYvanyAUsssmKi',NULL,0,'2026-11-21 15:01:41'),(3,'Adm Supremo','admsupremo@adm.com','676.676.676-67','$2y$10$FMVa4/0ELDUdCzHjZ6SzQu24Vmp8Xrx2QgP1/UMeXUYcZkADcsLk6',NULL,1,'2026-11-21 19:04:21'),(4,'Miguel Campos','miguel@gmail.com','860.313.520-79','$2y$10$yAq36O3jnqDAeMnIj0vkue7GcM0/qz6Ltmq9IBwTgpFlnOVC66j8u',NULL,1,'2026-11-22 15:22:43'),(5,'Gabriel Viado','gabriel@gmail.com','525.751.902-07','$2y$10$jRT8hBnm.V5oCfwCb4ltce..fp2JIIuGcGv0s.5nngu1RjvVFgg46',NULL,0,'2026-11-22 15:27:02'),(7,'Miguel Campos Uchôa','uchoamiguel384@gmail.com','540.892.678-89','$2y$10$xWAagOsHp8oJpLO2.m4R/ucKVnGqvLV7VlehVMsQmjZMF5Eoqa.M.',NULL,0,'2026-11-26 20:57:30');
 /*!40000 ALTER TABLE `user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -401,10 +431,11 @@ CREATE TABLE `valor_servico` (
   `valor` decimal(10,2) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_servico_porte` (`id_servico`,`id_porte`),
+  UNIQUE KEY `unique_servico_porte` (`id_servico`,`id_porte`),
   KEY `fk_valor_porte` (`id_porte`),
   CONSTRAINT `fk_valor_porte` FOREIGN KEY (`id_porte`) REFERENCES `porte` (`id_porte`),
-  CONSTRAINT `fk_valor_servico` FOREIGN KEY (`id_servico`) REFERENCES `servico` (`id_servico`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  CONSTRAINT `fk_valor_servico` FOREIGN KEY (`id_servico`) REFERENCES `servico` (`id_servico`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -413,6 +444,7 @@ CREATE TABLE `valor_servico` (
 
 LOCK TABLES `valor_servico` WRITE;
 /*!40000 ALTER TABLE `valor_servico` DISABLE KEYS */;
+INSERT INTO `valor_servico` VALUES (3,2,1,30.00);
 /*!40000 ALTER TABLE `valor_servico` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -425,4 +457,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-22 21:31:03
+-- Dump completed on 2026-11-28 21:31:44
