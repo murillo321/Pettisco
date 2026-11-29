@@ -1,10 +1,14 @@
 <?php
-    $idUser = $_SESSION['id_user'];
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $idAdmin = $_SESSION['id_user'] ?? null;
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
     require_once('../../funcoes/funcoesadm.php');
 
-    verificaradm($pdo, $idUser);
+    verificaradm($pdo, $idAdmin);
 
     $select_pets = "select p.*, u.username, u.email,e.nome_especie,
     r.nome_raca from pet p left join especie e on p.id_especie = e.id_especie
@@ -32,7 +36,7 @@
 
     if(isset($_POST['cadastrar_pet'])){
         $nome = $_POST['nome_pet'];
-        $id_user = $_POST['dono_pet'];
+        $idUser = $_POST['dono_pet'];
         $especie = $_POST['especie_pet'];
         $raca = !empty($_POST['raca_pet']) ? $_POST['raca_pet'] : null;
         $peso = $_POST['peso_pet']; 
@@ -56,7 +60,7 @@
                 }
 
                 $extensao = $tiposPermitidos[$tipoImagem];
-                $nomeImagem = 'foto_pet_' . $nome . '_user_' . $idUser . '.' . $extensao;
+                $nomeImagem = 'foto_pet_' . $nome . '_user_' . $idAdmin . '.' . $extensao;
 
                 $pastaDestino = __DIR__ . '/../../../front-end/img/perfil/pet/';
 
@@ -86,7 +90,7 @@
             $insert = "insert into pet (id_user,nome,id_especie,id_raca,foto_pet_url,peso) values (:id_user, :nome, :id_especie, :id_raca, :foto_pet_url, :peso);";
             $stmt = $pdo->prepare($insert);
             $stmt->execute([
-                ':id_user' => $id_user,
+                ':id_user' => $idUser,
                 ':nome' => $nome,
                 ':id_especie' => $especie,
                 ':id_raca' => $raca,
@@ -94,7 +98,7 @@
                 ':peso' => $peso
             ]);
 
-            header('location:pets.php');
+            header('Location: adm.php?aba=pets');
 
         } catch (PDOException $e){
             echo 'Erro ao inserir: '. $e->getMessage();
@@ -103,7 +107,7 @@
 
     if (isset($_POST['editar_pet'])) {
         $id_pet = $_POST['id_pet'];
-        $id_user = $_POST['dono_pet'];
+        $idUser = $_POST['dono_pet'];
         $novo_nome = trim($_POST['nome_pet']);
         $nova_especie = $_POST['especie_pet'];
         $nova_raca = !empty($_POST['raca_pet']) ? $_POST['raca_pet'] : null;
@@ -160,7 +164,7 @@
                 }
 
                 $extensao = $tiposPermitidos[$tipoImagem];
-                $nomeImagem = 'foto_pet_' . $id_pet. '_user_'. $idUser . '.' . $extensao;
+                $nomeImagem = 'foto_pet_' . $id_pet. '_user_'. $idAdmin . '.' . $extensao;
                 $pastaDestino = __DIR__ . '/../../../front-end/img/perfil/pet/';
 
                 if (move_uploaded_file($_FILES['foto_pet']['tmp_name'],$pastaDestino . $nomeImagem)) {
@@ -185,7 +189,7 @@
                             where id_pet = :id_pet;";
             $stmt = $pdo->prepare($atualizar_pet);
             $stmt->execute([
-                ':id_user' => $id_user,
+                ':id_user' => $idUser,
                 ':nome' => $novo_nome,
                 ':id_especie' => $nova_especie,
                 ':id_raca' => $nova_raca,
@@ -193,7 +197,7 @@
                 ':foto_pet_url' => $foto_url,
                 ':id_pet' => $id_pet
             ]);
-            header('location:pets.php');
+            header('Location: adm.php?aba=pets');
             exit;
         } catch (PDOException $e) {
             echo 'Erro ao atualizar pet: ' . $e->getMessage();
@@ -220,7 +224,7 @@
                 }
             }
 
-            header('location:pets.php');
+            header('Location: adm.php?aba=pets');
         } catch (PDOException $e){
             echo 'Erro ao deletar: ' . $e->getMessage();
         }

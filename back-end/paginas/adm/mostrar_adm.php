@@ -1,8 +1,14 @@
 <?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $idUser = $_SESSION['id_user'] ?? null;
+
     require_once('../../funcoes/conexao.php');
     require('../../funcoes/funcoesadm.php');
     
-    verificaradm($pdo, $id_user);
+    verificaradm($pdo, $idUser);
     $sql = $pdo->query('select id_user, username, cpf, email, foto_url from user where adm = true and cpf != "676.767.676-67";');
     $adm = $sql->fetchAll();
 
@@ -28,10 +34,10 @@
             $stmt->execute([
                 ':token' => $token,
                 ':cpf' => $cpf,
-                ':id' => $id_user,
+                ':id' => $idUser,
                 ':expira' => $expira
             ]);
-            header('location: ?token='.$token);
+            header('Location: adm.php?aba=administradores&token='.$token);
             exit;
         }
         else{
@@ -46,7 +52,7 @@
     if(isset($_GET['id'])){
         $sql = $pdo->prepare('select * from user where id_user = :id;');
         $sql->execute([
-            ':id' => $id_user
+            ':id' => $idUser
         ]);
 
         $result = $sql->fetch(PDO::FETCH_ASSOC);
@@ -90,7 +96,7 @@
             </select>
         </form>
     </section>
-    <dialog id="modal1">
+    <dialog id="modal1" class="modal-admin">
         <form name="cadastro_adm" action="#" method="POST">
             <p>Gerar convite</p>
             <section class="separar2">
@@ -107,7 +113,7 @@
             </section>
         </form>
     </dialog>
-    <dialog id="modal2">
+    <dialog id="modal2" class="modal-admin">
         <p>Token gerado é:<?= htmlspecialchars($token ?? '') ?></p>
         <button id="fechar-modal" onclick="fechar_modal2()">Fechar</button>
     </dialog>
@@ -128,7 +134,7 @@
             ?>
         </section>
     </section>
-    <a href="convites.php">Ver convites</a>
+    <a href="?aba=convites">Ver convites</a>
     <script src="../../../front-end/js/adm.js"></script>
 </body>
 </html>

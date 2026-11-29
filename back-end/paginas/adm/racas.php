@@ -1,10 +1,14 @@
 <?php
-    $id_user = $_SESSION['id_user'];
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $idUser = $_SESSION['id_user'] ?? null;
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
     require_once('../../funcoes/funcoesadm.php');
 
-    verificaradm($pdo, $id_user);
+    verificaradm($pdo, $idUser);
 
     if(isset($_POST['cadastrar_raca'])){
         $nome_raca = $_POST['nome_raca'];
@@ -25,7 +29,7 @@
                 ':id_porte' => $id_porte
             ]);
 
-            header('location:racas.php');
+            header('Location: adm.php?aba=racas');
 
         } catch (PDOException $e){
             echo 'Erro ao inserir: '. $e->getMessage();
@@ -39,7 +43,7 @@
             $stmt = $pdo->prepare($excluir);
             $stmt->execute([':id_raca' => $id_raca]);
 
-            header('location:racas.php');
+            header('Location: adm.php?aba=racas');
 
         } catch (PDOException $e){
             echo 'Erro ao excluir: '.$e->getMessage();
@@ -82,7 +86,7 @@
                 ':id_porte' => $novo_id_porte,
                 ':id_raca' => $id_raca
             ]);
-            header('location:racas.php');
+            header('Location: adm.php?aba=racas');
         } catch (PDOException $e){
             echo 'Erro ao atualizar: '. $e->getMessage();
         }
@@ -103,7 +107,7 @@
             $stmt = $pdo->prepare($insert);
             $stmt->execute([':nome' => $nome_especie]);
 
-            header('location:racas.php');
+            header('Location: adm.php?aba=racas');
 
         } catch (PDOException $e){
             echo 'Erro ao inserir: '. $e->getMessage();
@@ -118,7 +122,7 @@
             $stmt = $pdo->prepare($excluir);
             $stmt->execute([':id_especie' => $id_especie]);
 
-            header('location:racas.php');
+            header('Location: adm.php?aba=racas');
 
         } catch (PDOException $e){
             echo 'Erro ao excluir: '.$e->getMessage();
@@ -150,7 +154,7 @@
               ':id_especie' => $id_especie
             ]);
 
-            header('location:racas.php');
+            header('Location: adm.php?aba=racas');
         } catch(PDOException $e){
             echo 'Erro ao atualizar: ' . $e->getMessage();
         }

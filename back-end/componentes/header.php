@@ -34,7 +34,7 @@ if (!empty($_SESSION['id_user'])) {
                 <span class="site-header-contador" aria-hidden="true"><?php echo $contador?></span>
             </a>
             <a class="site-header-perfil" href="perfil.php">
-                <img src="<?=$fotoHeader ?: '../../front-end/img/perfil/usuario/usuario-sem-foto.png' ?>" alt="Foto do usuário" width="44" height="44">
+                <img src="<?=$fotoHeader ?: '../../front-end/img/perfil/usuario/usuario-sem-foto-header.png' ?>" alt="Foto do usuário" width="44" height="44">
             </a>
         </nav>
     </section>

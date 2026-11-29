@@ -1,12 +1,14 @@
 <?php
-    
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
     require_once('../../funcoes/funcoesadm.php');
 
-    $id_user = $_SESSION['id_user'];
+    $idUser = $_SESSION['id_user'] ?? null;
 
-    verificaradm($pdo, $id_user);
+    verificaradm($pdo, $idUser);
 ?>
 
 <!DOCTYPE html>

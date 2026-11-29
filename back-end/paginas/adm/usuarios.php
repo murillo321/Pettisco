@@ -1,10 +1,14 @@
 <?php
-    $id_user = $_SESSION['id_user'];
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $idUser = $_SESSION['id_user'] ?? null;
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
     require_once('../../funcoes/funcoesadm.php');
 
-    verificaradm($pdo, $id_user);
+    verificaradm($pdo, $idUser);
 
     if(isset($_POST['cadastrar'])){
         $nome = $_POST['nome'];
@@ -42,7 +46,7 @@
                 ':senha' => $senha_hash
             ]);
 
-            header('location:usuarios.php');
+            header('Location: adm.php?aba=usuarios');
 
         } catch (PDOException $e){
             echo 'Erro ao inserir: '. $e->getMessage();
@@ -50,14 +54,14 @@
     }
 
     if(isset($_POST['excluir'])){
-        $id_user = $_POST['id_user'];
+        $idUser = $_POST['id_user'];
 
         try{
             $excluir = "delete from user where id_user = :id_user;";
             $stmt = $pdo->prepare($excluir);
-            $stmt->execute([':id_user' => $id_user]);
+            $stmt->execute([':id_user' => $idUser]);
 
-            header('location:usuarios.php');
+            header('Location: adm.php?aba=usuarios');
 
         } catch (PDOException $e){
             echo 'Erro ao excluir: '.$e->getMessage();
@@ -65,7 +69,7 @@
     }
 
     if(isset($_POST['editar'])){
-        $id_user = $_POST['id_user'];
+        $idUser = $_POST['id_user'];
         $novo_nome = $_POST['novo_nome'];
         $novo_email = $_POST['novo_email'];
         $nova_senha = $_POST['nova_senha'];
@@ -73,7 +77,7 @@
         try{
             $select_user = "select * from user where id_user = :id_user;";
             $stmt = $pdo->prepare($select_user);
-            $stmt->execute([':id_user' => $id_user]);
+            $stmt->execute([':id_user' => $idUser]);
             $dados_user = $stmt->fetch();
         } catch (PDOException $e){
             echo 'Erro ao consultar: '. $e->getMessage();
@@ -110,9 +114,9 @@
                 ':nome' => $novo_nome,
                 ':email' => $novo_email,
                 ':senha' => $senha_hash,
-                ':id_user' => $id_user
+                ':id_user' => $idUser
             ]);
-            header('location:usuarios.php');
+            header('Location: adm.php?aba=usuarios');
         } catch (PDOException $e){
             echo 'Erro ao atualizar: '. $e->getMessage();
         }

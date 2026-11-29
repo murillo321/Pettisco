@@ -1,10 +1,14 @@
 <?php
-    $id_user = $_SESSION['id_user'];
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $idUser = $_SESSION['id_user'] ?? null;
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
     require_once('../../funcoes/funcoesadm.php');
 
-    verificaradm($pdo, $id_user);
+    verificaradm($pdo, $idUser);
 
     if(isset($_POST['cadastrar'])){
         $nome = $_POST['nome'];
@@ -64,7 +68,7 @@
                 ':img_url' => $img_url
             ]);
 
-            header('location:produtos.php');
+            header('Location: adm.php?aba=Produtos');
 
         } catch (PDOException $e){
             echo 'Erro ao inserir: '. $e->getMessage();
@@ -92,7 +96,7 @@
                 }
             }
 
-            header('Location: produtos.php');
+            header('Location: adm.php?aba=Produtos');
             exit;
 
         } catch (PDOException $e) {
@@ -188,7 +192,7 @@
                 }
             }
 
-            header('Location: produtos.php');
+            header('Location: adm.php?aba=Produtos');
             exit;
 
         } catch (PDOException $e) {

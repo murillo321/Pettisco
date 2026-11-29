@@ -1,7 +1,13 @@
 <?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $idUser = $_SESSION['id_user'] ?? null;
+
     require_once('../../funcoes/conexao.php');
     require('../../funcoes/funcoesadm.php');
-    verificaradm($pdo, $id_user);
+    verificaradm($pdo, $idUser);
 
     header('Content-Type: application/json; charset=utf-8');
     $ordem = $_GET['ordem'];

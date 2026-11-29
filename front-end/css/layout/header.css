@@ -120,7 +120,7 @@
     object-fit: cover;
 }
 
-.site-header-perfil img[src$="usuario-sem-foto.png"] {
+.site-header-perfil img[src$="usuario-sem-foto-header.png"] {
     transform: scale(1.6) translateY(6%);
 }
 

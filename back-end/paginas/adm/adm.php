@@ -31,15 +31,25 @@ $aba = $_GET['aba'] ?? 'visao-geral';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../front-end/css/main.css">
+    <link rel="stylesheet" href="../../../front-end/css/pages/adm.css">
+    <link rel="stylesheet" href="../../../front-end/css/pages/paginaadm.css">
+    <link rel="shortcut icon" href="../../../front-end/img/logos/favicon.ico" type="image/x-icon"> 
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <title>ADM - Pettisco</title>
 </head>
 <body>
     <nav>
+        <img src="../../../front-end/img/logos/logo-fundo-claro-deitada.png" alt="">
         <?php
             foreach ($possiveisAbas as $abaAtual => $titulo) {
-                echo "<a href='?aba=$abaAtual' class='<?= $abaAtual === $titulo ? 'ativo' : '' ?>'$titulo</a>";
+                $classeAtiva = $aba === $abaAtual ? 'ativo' : '';
+                echo '<a href="?aba=' . rawurlencode($abaAtual) . '" class="' . $classeAtiva . '">'
+                    . htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8')
+                    . '</a>';
             }
         ?>
+        <a href="../../funcoes/logout.php">Sair</a>
     </nav>
 
     <main>
@@ -53,7 +63,7 @@ $aba = $_GET['aba'] ?? 'visao-geral';
                 require_once('mostrar_adm.php');
                 break;
             case 'servicos-geral':
-                require_once('servicos-geral.php');
+                require_once('servicos_geral.php');
                 break;
             case 'pets':
                 require_once('pets.php');
@@ -77,6 +87,9 @@ $aba = $_GET['aba'] ?? 'visao-geral';
 
         ?>
     </main>
-    
+
+    <script>
+        lucide.createIcons();
+    </script>    
 </body>
 </html>

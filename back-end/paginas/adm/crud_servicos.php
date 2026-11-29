@@ -2,12 +2,13 @@
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
-    $id_user = $_SESSION['id_user'];
+
+    $idUser = $_SESSION['id_user'] ?? null;
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
     require_once('../../funcoes/funcoesadm.php');
 
-    verificaradm($pdo, $id_user);
+    verificaradm($pdo, $idUser);
 
     $select_servicos = "select * from servico order by id_servico;";
     $stmt = $pdo->prepare($select_servicos);

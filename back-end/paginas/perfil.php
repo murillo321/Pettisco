@@ -42,7 +42,7 @@
     }
 
     if(isset($_POST['editar'])){
-        $id_user = $_SESSION['id_user'];
+        $idUser = $_SESSION['id_user'];
         $novo_nome = $_POST['novo_nome'];
         $novo_email = $_POST['novo_email'];
         $nova_senha = $_POST['nova_senha'];
@@ -138,7 +138,7 @@
                 ':email' => $novo_email,
                 ':senha' => $senha_hash,
                 ':foto_url' => $foto_url,
-                ':id_user' => $id_user
+                ':id_user' => $idUser
             ]);
             header('location:perfil.php');
         } catch (PDOException $e){

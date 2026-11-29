@@ -58,5 +58,7 @@ body{
 }
 #modal1[open]{
     display: flex;
-    width: var(--largura-modal);
+    box-sizing: border-box;
+    width: var(--largura-modal-admin);
+    max-width: 90vw;
 }

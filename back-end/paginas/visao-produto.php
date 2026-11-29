@@ -87,7 +87,7 @@ if (isset($_POST['adicionar_carrinho'])) {
     <main>
         <section class="informacoes">
             <section class="imagens">
-                <img src="<?php echo htmlspecialchars($infoProduto['img_url'] ?: '../../front-end/img/produtos/produto-sem-foto.png'); ?>" alt="Imagem do produto <?php echo htmlspecialchars($infoProduto['nome']); ?>">
+                <img src="<?php echo htmlspecialchars('../../front-end/' . ($infoProduto['img_url'] ?: 'img/produtos/produto-sem-foto.png')); ?>" alt="Imagem do produto <?php echo htmlspecialchars($infoProduto['nome']); ?>">
             </section>
 
             <section class="informacoes-produto">

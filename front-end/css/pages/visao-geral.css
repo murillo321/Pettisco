@@ -1,0 +1,139 @@
+body:has(.visao-geral) > main {
+    min-width: 0;
+    padding: 32px clamp(20px, 2.5vw, 48px) 48px;
+}
+.visao-geral {
+    --largura-visao-geral: 1320px;
+    --padding-card: calc((var(--espaco-padrao) + var(--espaco-grande)) / 2);
+    --texto-visao-geral: calc(var(--tamanho-texto) + 2px);
+    --numero-visao-geral: calc(var(--tamanho-texto) * 2);
+    --gap-visao-geral: var(--espaco-painel);
+    --padding-visao-geral: var(--espaco-painel);
+    display: grid;
+    gap: var(--gap-visao-geral);
+    padding: var(--padding-visao-geral);
+    font-size: var(--texto-visao-geral);
+    max-width: var(--largura-visao-geral);
+    margin-inline: auto;
+    color: var(--azul);
+}
+.visao-geral h1,
+.visao-geral h2,
+.visao-geral p {
+    margin: 0;
+}
+.visao-geral-cabecalho {
+    margin: 0;
+}
+.visao-geral h1 {
+    line-height: 1.2;
+}
+.visao-geral-cabecalho p {
+    margin-top: var(--espaco-pequeno);
+}
+.visao-geral-indicadores,
+.visao-geral-paineis {
+    display: grid;
+    gap: var(--gap-visao-geral);
+    margin: 0;
+}
+.visao-geral-indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.visao-geral-paineis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.visao-geral .visao-geral-cartao {
+    margin: 0;
+    min-width: 0;
+    padding: var(--padding-card);
+    border-radius: var(--raio-grande);
+    background: var(--branco);
+    box-shadow: 0 5px 14px rgb(54 37 22 / 7%);
+    overflow-wrap: anywhere;
+}
+.visao-geral h2 {
+    font-size: var(--tamanho-subtitulo);
+    line-height: 1.3;
+}
+.visao-geral .visao-geral-indicador {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--espaco-pequeno);
+    padding: var(--padding-card);
+    text-align: center;
+    background: #e4f3ef;
+    border: 2px solid var(--branco);
+}
+.visao-geral-indicador:nth-child(even) {
+    background: #fff0df;
+}
+.visao-geral-numero {
+    font-size: var(--numero-visao-geral);
+    line-height: 1.15;
+}
+.visao-geral .visao-geral-lucro {
+    background: var(--azul);
+    color: var(--branco);
+}
+.visao-geral .visao-geral-valor {
+    font-size: var(--numero-visao-geral);
+    margin-top: var(--espaco-pequeno);
+    line-height: 1.25;
+}
+.visao-geral .visao-geral-produto-nome {
+    margin-top: var(--espaco-pequeno);
+    margin-bottom: 6px;
+}
+.visao-geral-lista,
+.visao-geral-detalhes {
+    margin: 0;
+}
+.visao-geral-agendamentos h2,
+.visao-geral-venda h2 {
+    padding-bottom: var(--espaco-pequeno);
+    border-bottom: 1px solid #eee9e2;
+}
+.visao-geral-lista > section {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: var(--espaco-medio) 0;
+    border-bottom: 1px solid #eee9e2;
+}
+.visao-geral-lista > section:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+.visao-geral-lista .visao-geral-dado {
+    min-width: calc(3 * var(--espaco-padrao));
+    padding: 0 14px;
+    border-radius: 12px;
+    background: #e4f3ef;
+    text-align: center;
+}
+.visao-geral-lista > section:last-child .visao-geral-dado {
+    background: #fff0df;
+    color: #995000;
+}
+.visao-geral .visao-geral-detalhes {
+    margin-top: var(--espaco-pequeno);
+}
+.visao-geral-detalhes > section {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: var(--espaco-pequeno);
+    margin-top: var(--espaco-pequeno);
+}
+@media (max-width: 1150px) {
+    .visao-geral-indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    body:has(.visao-geral) > main { padding: 28px 16px; }
+    .visao-geral-paineis { grid-template-columns: minmax(0, 1fr); }
+    .visao-geral { --padding-visao-geral: var(--espaco-padrao); }
+}

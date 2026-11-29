@@ -107,7 +107,7 @@
     <?php    
         foreach ($todosProdutos as $produto) {
             $nome = htmlspecialchars($produto['nome']);
-            $img = htmlspecialchars($produto['img_url'] != '' ?: '../../front-end/img/produtos/produto-sem-foto.png');
+            $img = htmlspecialchars('../../front-end/' . ($produto['img_url'] ?: 'img/produtos/produto-sem-foto.png'));
             $preco = 'R$ '.$produto['preco_venda'];
             echo '<a href="visao-produto.php?produto='.$produto['id_produto'].'">' ."<img src='$img'".' alt="imagem produto">'.$nome .'<br>'.$preco;
             echo '</a>';

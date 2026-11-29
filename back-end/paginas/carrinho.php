@@ -9,7 +9,7 @@ if (!isset($_SESSION['cadastro_concluido'])) {
 $carrinho = $_SESSION['carrinho'] ?? [];
 $produtosSelecionados = array_keys($carrinho);
 $mensagem = '';
-$frete = 15.90;
+$freteFixoCentavos = 1590;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $produtosSelecionados = $_POST['produtos_selecionados'] ?? [];
@@ -59,7 +59,7 @@ foreach ($produtosSelecionados as $idSelecionado) {
 $freteCentavos = $quantidadeProdutos > 0 ? $freteFixoCentavos : 0;
 $totalCompraCentavos = $totalCentavos + $freteCentavos;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_compra'])) {
+if (isset($_POST['finalizar_compra'])) {
     if (empty($produtosSelecionados)) {
         header('Location: carrinho.php');
         exit();
@@ -85,8 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_compra'])) 
 
     $_SESSION['compra-finalizada'] = [
         'itens' => $itensCompra,
-        'total_produtos' => number_format($totalCentavos / 100, 2, '.', ''),
-        'valor_frete' => number_format($freteCentavos / 100, 2, '.', ''),
+        'total_produtos' => $totalCentavos / 100,
+        'valor_frete' => $freteCentavos / 100,
     ];
 
     header('Location: finalizar-compra.php');
@@ -95,12 +95,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_compra'])) 
 
 $resumo = [
     'quantidade' => $quantidadeProdutos,
-    'valor_formatado' => number_format($totalCentavos / 100, 2, ',', '.'),
-    'frete_formatado' => number_format($freteCentavos / 100, 2, ',', '.'),
-    'total_formatado' => number_format($totalCompraCentavos / 100, 2, ',', '.'),
+    'valor_formatado' => $totalCentavos / 100,
+    'frete_formatado' => $freteCentavos / 100,
+    'total_formatado' => $totalCompraCentavos / 100,
 ];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['atualizar_quantidade']) || isset($_POST['atualizar_resumo']))) {
+if (isset($_POST['atualizar_quantidade']) || isset($_POST['atualizar_resumo'])) {
     $resposta = [
         'sucesso' => $mensagem === '',
         'mensagem' => $mensagem,
@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['atualizar_quantidade
     if (isset($_POST['atualizar_quantidade'])) {
         $item = $carrinho[$idProduto] ?? [];
         $resposta['quantidade'] = $item['quantidade'] ?? 0;
-        $resposta['subtotal'] = number_format(($item['preco'] ?? 0) * ($item['quantidade'] ?? 0), 2, ',', '.');
+        $resposta['subtotal'] = ($item['preco'] ?? 0) * ($item['quantidade'] ?? 0);
     }
 
     echo json_encode($resposta);
@@ -157,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['atualizar_quantidade
                 <section class="carrinho-itens">
                     <?php foreach ($carrinho as $idProduto => $item):
                         $nome = $item['nome'];
-                        $imagem = $item['img_url'] ?: '../../front-end/img/produtos/produto-sem-foto.png';
+                        $imagem = '../../front-end/' . ($item['img_url'] ?: 'img/produtos/produto-sem-foto.png');
                         $preco = $item['preco'];
                         $quantidadeAtual = $item['quantidade'];
                         $estoque = $item['quantidade_disponivel'];
@@ -166,11 +166,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['atualizar_quantidade
                             <section class="tudo">
                                 <section class="parte-imagem">
                                     <input type="checkbox" class="carrinho-checkbox" name="produtos_selecionados[]" value="<?= (int) $idProduto ?>" form="form-selecao-produtos" checked>
-                                    <img class="carrinho-imagem" src="<?= htmlspecialchars($imagem) ?>" alt="<?= htmlspecialchars($nome) ?>">
+                                    <img class="carrinho-imagem" src="<?= $imagem ?>" alt="<?= $nome ?>">
                                 </section>
 
                                 <section>
-                                    <p class="nome-produto"><?= htmlspecialchars($nome) ?></p>
+                                    <p class="nome-produto"><?= $nome ?></p>
 
                                     <form class="carrinho-form-quantidade" method="POST">
                                         <input type="hidden" name="id_produto" value="<?= (int) $idProduto ?>">
@@ -182,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['atualizar_quantidade
                                 </section>
                             </section>
 
-                            <p class="carrinho-subtotal">R$ <?= number_format($preco * $quantidadeAtual, 2, ',', '.') ?></p>
+                            <p class="carrinho-subtotal">R$ <?= $preco * $quantidadeAtual ?></p>
                         </section>
                     <?php endforeach; ?>
                 </section>
