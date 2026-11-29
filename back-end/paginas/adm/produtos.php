@@ -1,5 +1,4 @@
 <?php
-    session_start();
     $id_user = $_SESSION['id_user'];
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
@@ -277,19 +276,11 @@
                 <label for="resumo_descricao">Digite um resumo da descrição:</label>
                 <input type="text" id="resumo_descricao" name="resumo_descricao" required>
 
-<<<<<<< HEAD
-                <label for="preco-custo">Digite o custo:</label><br><!--talvez fazer um js maneiro pra deixar como money-->
-                <input type="number" step="0.01" id="preco-custo" name="preco_custo" required><br>
-
-                <label for="preco-venda">Digite o preço de venda:</label><br><!--talvez fazer um js maneiro pra deixar como money-->
-                <input type="number" step="0.01" id="preco-venda" name="preco_venda" required><br>
-=======
                 <label for="qntd">Digite a quantidade:</label>
                 <input type="number" id="qntd" name="qntd" required>
 
                 <label for="preco_custo">Digite o custo:</label>
                 <input type="number" step="0.01" id="preco_custo" name="preco_custo" required>
->>>>>>> origin/miguel
 
                 <label for="preco_venda">Digite o preço de venda:</label>
                 <input type="number" step="0.01" id="preco_venda" name="preco_venda" required>

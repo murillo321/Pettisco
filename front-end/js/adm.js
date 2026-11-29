@@ -31,7 +31,7 @@ function fechar_modal2(){
     window.location.href="adm.php";
 }
 
-if(abrirmodal2){
+if (typeof abrirmodal2 !== 'undefined' && abrirmodal2) {
     abrir_modal2();
 }
 

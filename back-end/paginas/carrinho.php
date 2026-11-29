@@ -9,6 +9,7 @@ if (!isset($_SESSION['cadastro_concluido'])) {
 $carrinho = $_SESSION['carrinho'] ?? [];
 $produtosSelecionados = array_keys($carrinho);
 $mensagem = '';
+$frete = 15.90;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $produtosSelecionados = $_POST['produtos_selecionados'] ?? [];
@@ -23,8 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (isset($_POST['atualizar_quantidade'])) {
-        $idProduto = (int) ($_POST['id_produto'] ?? 0);
-        $quantidade = (int) ($_POST['quantidade'] ?? 0);
+        $idProduto = $_POST['id_produto'] ?? 0;
+        $quantidade = $_POST['quantidade'] ?? 0;
 
         if (!isset($carrinho[$idProduto])) {
             $mensagem = 'Produto não encontrado no carrinho.';
@@ -55,6 +56,9 @@ foreach ($produtosSelecionados as $idSelecionado) {
     $quantidadeProdutos += $item['quantidade'];
 }
 
+$freteCentavos = $quantidadeProdutos > 0 ? $freteFixoCentavos : 0;
+$totalCompraCentavos = $totalCentavos + $freteCentavos;
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_compra'])) {
     if (empty($produtosSelecionados)) {
         header('Location: carrinho.php');
@@ -74,16 +78,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_compra'])) 
         $itensCompra[] = [
             'id_produto' => $idProduto,
             'quantidade' => $item['quantidade'],
-            'preco_unitario' => number_format($item['preco'], 2, '.', ''),
-            'subtotal' => number_format(round($item['preco'] * 100) * $item['quantidade'] / 100, 2, '.', ''),
+            'preco_unitario' => $item['preco'],
+            'subtotal' => round($item['preco'] * 100) * $item['quantidade'] / 100,
         ];
     }
 
-    $valorFrete = 0;
     $_SESSION['compra-finalizada'] = [
         'itens' => $itensCompra,
-        'total_produtos' => $totalCentavos,
-        'valor_frete' => $valorFrete,
+        'total_produtos' => number_format($totalCentavos / 100, 2, '.', ''),
+        'valor_frete' => number_format($freteCentavos / 100, 2, '.', ''),
     ];
 
     header('Location: finalizar-compra.php');
@@ -93,6 +96,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['finalizar_compra'])) 
 $resumo = [
     'quantidade' => $quantidadeProdutos,
     'valor_formatado' => number_format($totalCentavos / 100, 2, ',', '.'),
+    'frete_formatado' => number_format($freteCentavos / 100, 2, ',', '.'),
+    'total_formatado' => number_format($totalCompraCentavos / 100, 2, ',', '.'),
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['atualizar_quantidade']) || isset($_POST['atualizar_resumo']))) {
@@ -213,9 +218,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && (isset($_POST['atualizar_quantidade
                 </p>
                 <p class="total-linha total-frete">
                     <span>Frete</span>
-                    <span>A calcular</span>
+                    <span id="frete-valor">R$ <?= $resumo['frete_formatado'] ?></span>
                 </p>
-                <p class="total-valor"><span>Total</span><span id="total-produtos">R$ <?= $resumo['valor_formatado'] ?></span></p>
+                <p class="total-valor"><span>Total</span><span id="total-produtos">R$ <?= $resumo['total_formatado'] ?></span></p>
                 <button class="botao-continuar-compra" type="submit" form="form-selecao-produtos" name="finalizar_compra" value="1" <?= $resumo['quantidade'] === 0 ? 'disabled' : '' ?>>Finalizar compra</button>
             </div>
         </section>

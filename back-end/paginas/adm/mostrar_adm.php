@@ -1,14 +1,7 @@
 <?php
     require_once('../../funcoes/conexao.php');
     require('../../funcoes/funcoesadm.php');
-    session_start();
-    /*if (!isset($_SESSION['cadastro_concluido'])) {
-        header("location:cadastro.php");
-        exit();
-    }
-    $id_user = $_SESSION['id_user'];
-    */
-    $id_user = 3;
+    
     verificaradm($pdo, $id_user);
     $sql = $pdo->query('select id_user, username, cpf, email, foto_url from user where adm = true and cpf != "676.767.676-67";');
     $adm = $sql->fetchAll();
@@ -87,11 +80,7 @@
 </head>
 <body>
     <section class="separar">
-<<<<<<< HEAD
         <button id="abrir-modal" onclick="abrir_modal()" class="gerar-convite">Gerar código de convite</button>
-=======
-        <button id="abrir_modal" onclick="abrir_modal()" class="gerar-convite">Gerar código de convite</button>
->>>>>>> origin/miguel
         <form name="filtro">
             <select name="ordem" id="ordem">
                 <option value="nome_asc">Nome (A - Z)</option>
@@ -114,27 +103,16 @@
             </section>
             <section class="separar">
                 <input type="submit" value="Gerar convite" name="convite">
-<<<<<<< HEAD
                 <button id="fechar-modal" onclick="fechar_modal()">Cancelar</button>
-=======
-                <button id="fechar_modal" onclick="fechar_modal()">Cancelar</button>
->>>>>>> origin/miguel
             </section>
         </form>
     </dialog>
     <dialog id="modal2">
-        <p>Token gerado é:<?php echo $token; ?></p>
-<<<<<<< HEAD
+        <p>Token gerado é:<?= htmlspecialchars($token ?? '') ?></p>
         <button id="fechar-modal" onclick="fechar_modal2()">Fechar</button>
     </dialog>
     <section class="centralizar">
         <section class="painel" id="lista-adm">
-=======
-        <button id="fechar_modal" onclick="fechar_modal2()">Fechar</button>
-    </dialog>
-    <section class="centralizar">
-        <section class="painel" id="lista_adm">
->>>>>>> origin/miguel
             <section class="header-perfil">
                 <p>Foto</p>
                 <p>Nome</p>

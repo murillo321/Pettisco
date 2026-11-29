@@ -1,5 +1,4 @@
 <?php
-    session_start();
     $idUser = $_SESSION['id_user'];
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');

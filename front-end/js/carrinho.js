@@ -5,6 +5,7 @@ const caixasProdutos = document.querySelectorAll('.carrinho-checkbox');
 const selecionarTodos = document.getElementById('selecionar-todos');
 const resumoProdutos = document.querySelectorAll('#resumo-produtos span');
 const totalProdutos = document.getElementById('total-produtos');
+const freteValor = document.getElementById('frete-valor');
 const botaoFinalizar = document.querySelector('.botao-continuar-compra');
 const botaoRemover = document.querySelector('.carrinho-remover-selecionados');
 const controles = document.querySelectorAll('.carrinho-pagina input, .carrinho-pagina button');
@@ -53,7 +54,8 @@ async function atualizarCarrinho(formularioQuantidade) {
         contadorCarrinho.textContent = resultado.contador;
         resumoProdutos[0].textContent = `Produtos (${resultado.resumo.quantidade})`;
         resumoProdutos[1].textContent = `R$ ${resultado.resumo.valor_formatado}`;
-        totalProdutos.textContent = `R$ ${resultado.resumo.valor_formatado}`;
+        freteValor.textContent = `R$ ${resultado.resumo.frete_formatado}`;
+        totalProdutos.textContent = `R$ ${resultado.resumo.total_formatado}`;
         mensagemCarrinho.hidden = true;
     } catch (erro) {
         if (quantidade) {

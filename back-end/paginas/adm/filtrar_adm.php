@@ -1,14 +1,6 @@
 <?php
     require_once('../../funcoes/conexao.php');
     require('../../funcoes/funcoesadm.php');
-    session_start();
-    /*if (!isset($_SESSION['cadastro_concluido'])) {
-        header("location:cadastro.php");
-        exit();
-    }
-    $id_user = $_SESSION['id_user'];
-    */
-    $id_user = 3;
     verificaradm($pdo, $id_user);
 
     header('Content-Type: application/json; charset=utf-8');

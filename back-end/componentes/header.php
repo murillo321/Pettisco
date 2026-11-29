@@ -27,7 +27,7 @@ if (!empty($_SESSION['id_user'])) {
         <nav class="site-header-nav" aria-label="Navegação principal">
             
             <a href="produtos.php">Produtos</a>
-            <a href="agendamentos.php">Agendamentos</a>
+            <a href="agendamento.php">Agendamentos</a>
 
             <a href="carrinho.php" class="site-header-carrinho">
                 <i data-lucide="shopping-cart" aria-hidden="true"></i>

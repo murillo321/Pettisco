@@ -1,6 +1,250 @@
+body {
+    background: var(--beje);
+}
+
+body > form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: min(1200px, calc(100% - 64px));
+    min-height: 68px;
+    margin: 100px auto 30px;
+    padding: 16px 24px;
+    border: 1px solid var(--outrobeje);
+    border-radius: 14px;
+    background: var(--beje-claro);
+    box-shadow: 0 3px 8px #382c1614;
+}
+
+body > form::before {
+    content: 'Produtos';
+    position: absolute;
+    top: -88px;
+    left: 0;
+    padding-left: 52px;
+    color: var(--cinza);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+body > form::after {
+    position: absolute;
+    top: -40px;
+    left: 52px;
+    color: #595959;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+body > form label {
+    color: var(--cinza);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body > form label[for="ordenar"] {
+    padding-left: 34px;
+}
+
+body > form label[for="categoria"] {
+    margin-left: 10px;
+    padding-left: 24px;
+    border-left: 1px solid #d6d0c8;
+}
+
+body > form select {
+    min-width: 180px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid #ccc8c2;
+    border-radius: 10px;
+    background-color: #fff;
+    color: var(--cinza);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+body > form button {
+    min-height: 38px;
+    padding: 7px 22px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--laranja);
+    color: var(--preto);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+body > form button::before {
+    margin-right: 10px;
+}
+
+body > form button:hover {
+    background: var(--outrolaranja);
+}
+
+body > form :is(select, button):focus-visible,
+.produtos > a:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 4px;
+}
+
 .produtos {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-    gap: 50px;
-    padding: 120px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: min(1200px, calc(100% - 64px));
+    margin: 0 auto 30px;
+    padding: 0;
+}
+
+.produtos > a {
+    display: block;
+    min-width: 0;
+    padding: 204px 18px 60px;
+    position: relative;
+    border: 1px solid #eee9e2;
+    border-radius: 16px;
+    background: var(--branco);
+    box-shadow: 0 2px 8px var(--preto);
+    color: var(--laranja);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.produtos > a::first-line {
+    color: var(--preto);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.produtos > a > img {
+    position: absolute;
+    top: 12px;
+    left: 18px;
+    display: block;
+    width: calc(100% - 36px);
+    height: 180px;
+    margin: 0;
+    border-radius: 10px;
+    object-fit: contain;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.produtos > a::after {
+    content: 'Ver produto';
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 4px 12px;
+    border-radius: 10px;
+    background-color: var(--laranja);
+    color: var(--preto);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.produtos > a:hover {
+    border-color: var(--outrolaranja);
+    box-shadow: 0 5px 12px #382c162b;
+}
+
+.produtos > a:hover::after {
+    background: var(--outrolaranja);
+}
+
+@media (max-width: 760px) {
+    body > form,
+    .produtos {
+        width: calc(100% - 32px);
+    }
+
+    body > form {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 16px;
+    }
+
+    body > form label[for="categoria"] {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    body > form select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    body > form button {
+        grid-column: 1 / -1;
+    }
+
+    .produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .produtos > a {
+        padding: 175px 12px 60px;
+    }
+
+    .produtos > a::after {
+        right: 12px;
+        left: 12px;
+    }
+
+    .produtos > a > img {
+        top: 10px;
+        left: 12px;
+        width: calc(100% - 24px);
+        height: 155px;
+    }
+}
+
+@media (max-width: 480px) {
+    body > form {
+        margin-top: 120px;
+    }
+
+    body > form::before {
+        top: -106px;
+        font-size: 32px;
+    }
+
+    body > form::after {
+        top: -62px;
+        right: 0;
+        font-size: 14px;
+    }
+
+    .produtos > a {
+        font-size: 18px;
+    }
+
+    .produtos > a::first-line {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    .produtos {
+        grid-template-columns: 1fr;
+    }
 }
