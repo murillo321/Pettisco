@@ -1,75 +1,106 @@
 const mensagemCarrinho = document.getElementById('mensagem-carrinho');
 const contadorCarrinho = document.querySelector('.site-header-contador');
-const controles = document.querySelectorAll('.carrinho-form-quantidade input[type="number"], .carrinho-form-quantidade button');
+const formularioSelecao = document.getElementById('form-selecao-produtos');
+const caixasProdutos = document.querySelectorAll('.carrinho-checkbox');
+const selecionarTodos = document.getElementById('selecionar-todos');
+const resumoProdutos = document.querySelectorAll('#resumo-produtos span');
+const totalProdutos = document.getElementById('total-produtos');
+const botaoFinalizar = document.querySelector('.botao-continuar-compra');
+const botaoRemover = document.querySelector('.carrinho-remover-selecionados');
+const controles = document.querySelectorAll('.carrinho-pagina input, .carrinho-pagina button');
+let atualizando = false;
 
-function exibirMensagem(texto) {
-    mensagemCarrinho.textContent = texto;
-    mensagemCarrinho.hidden = false;
-    mensagemCarrinho.className = 'carrinho-mensagem carrinho-mensagem-erro';
+function atualizarSelecao() {
+    const selecionados = document.querySelectorAll('.carrinho-checkbox:checked').length;
+    selecionarTodos.checked = selecionados === caixasProdutos.length;
+    selecionarTodos.indeterminate = selecionados > 0 && selecionados < caixasProdutos.length;
+    botaoRemover.disabled = selecionados === 0;
+    botaoFinalizar.disabled = selecionados === 0;
 }
 
-document.querySelectorAll('.carrinho-form-quantidade').forEach((form) => {
-    const quantidade = form.querySelector('input[name="quantidade"]');
-    const diminuir = form.querySelector('[data-quantidade="diminuir"]');
-    const aumentar = form.querySelector('[data-quantidade="aumentar"]');
-    const subtotal = form.closest('.carrinho-item').querySelector('.carrinho-subtotal');
-
-    let quantidadeSalva = quantidade.value;
-
-    async function salvarQuantidade() {
-        if (!quantidade.reportValidity()) {
-            return;
-        }
-
-        const dados = new FormData(form);
-        controles.forEach(controle => controle.disabled = true);
-
-        try {
-            const resposta = await fetch(window.location.href, {
-                method: 'POST',
-                body: dados
-            });
-
-            const resultado = await resposta.json();
-
-            if (!resposta.ok || !resultado.sucesso) {
-                quantidade.value = quantidadeSalva;
-                exibirMensagem(resultado.mensagem || 'Erro ao atualizar quantidade.');
-                return;
-            }
-
-            quantidadeSalva = resultado.quantidade;
-            quantidade.value = quantidadeSalva;
-            subtotal.textContent = `Subtotal: R$ ${resultado.subtotal}`;
-
-            if (contadorCarrinho) {
-                contadorCarrinho.textContent = resultado.contador;
-            }
-
-            mensagemCarrinho.hidden = true;
-        } catch (erro) {
-            quantidade.value = quantidadeSalva;
-            exibirMensagem('Erro ao atualizar a quantidade.');
-            console.error(erro);
-        } finally {
-            controles.forEach(controle => controle.disabled = false);
-        }
+async function atualizarCarrinho(formularioQuantidade) {
+    if (atualizando) {
+        return;
     }
 
-    quantidade.addEventListener('change', salvarQuantidade);
+    const quantidade = formularioQuantidade?.querySelector('[name="quantidade"]');
+    if (quantidade && !quantidade.reportValidity()) {
+        quantidade.value = quantidade.defaultValue;
+        return;
+    }
 
-    form.addEventListener('submit', (evento) => {
+    const dados = new FormData(formularioSelecao);
+    if (formularioQuantidade) {
+        new FormData(formularioQuantidade).forEach((valor, nome) => dados.set(nome, valor));
+    }
+
+    atualizando = true;
+    controles.forEach(controle => controle.disabled = true);
+
+    try {
+        const resposta = await fetch(window.location.href, { method: 'POST', body: dados });
+        const resultado = await resposta.json();
+        if (!resposta.ok || !resultado.sucesso) {
+            throw new Error(resultado.mensagem || 'Não foi possível atualizar o carrinho.');
+        }
+
+        if (quantidade) {
+            quantidade.value = resultado.quantidade;
+            quantidade.defaultValue = resultado.quantidade;
+            formularioQuantidade.closest('.carrinho-item').querySelector('.carrinho-subtotal').textContent = `R$ ${resultado.subtotal}`;
+        }
+        caixasProdutos.forEach(caixa => caixa.defaultChecked = caixa.checked);
+        contadorCarrinho.textContent = resultado.contador;
+        resumoProdutos[0].textContent = `Produtos (${resultado.resumo.quantidade})`;
+        resumoProdutos[1].textContent = `R$ ${resultado.resumo.valor_formatado}`;
+        totalProdutos.textContent = `R$ ${resultado.resumo.valor_formatado}`;
+        mensagemCarrinho.hidden = true;
+    } catch (erro) {
+        if (quantidade) {
+            quantidade.value = quantidade.defaultValue;
+        }
+        caixasProdutos.forEach(caixa => caixa.checked = caixa.defaultChecked);
+        mensagemCarrinho.textContent = erro.message;
+        mensagemCarrinho.hidden = false;
+    } finally {
+        atualizando = false;
+        controles.forEach(controle => controle.disabled = false);
+        atualizarSelecao();
+    }
+}
+
+document.querySelectorAll('.carrinho-form-quantidade').forEach((formulario) => {
+    const quantidade = formulario.querySelector('[name="quantidade"]');
+
+    quantidade.addEventListener('change', () => atualizarCarrinho(formulario));
+    formulario.addEventListener('submit', (evento) => {
         evento.preventDefault();
-        salvarQuantidade();
+        atualizarCarrinho(formulario);
     });
-
-    diminuir.addEventListener('click', () => {
-        quantidade.stepDown();
-        salvarQuantidade();
-    });
-
-    aumentar.addEventListener('click', () => {
-        quantidade.stepUp();
-        salvarQuantidade();
+    formulario.querySelectorAll('[data-quantidade]').forEach((botao) => {
+        botao.addEventListener('click', () => {
+            if (botao.dataset.quantidade === 'aumentar') {
+                quantidade.stepUp();
+            } else {
+                quantidade.stepDown();
+            }
+            atualizarCarrinho(formulario);
+        });
     });
 });
+
+caixasProdutos.forEach((caixa) => {
+    caixa.addEventListener('change', () => atualizarCarrinho());
+});
+
+if (formularioSelecao) {
+    selecionarTodos.addEventListener('change', () => {
+        caixasProdutos.forEach(caixa => caixa.checked = selecionarTodos.checked);
+        atualizarCarrinho();
+    });
+    formularioSelecao.addEventListener('submit', (evento) => {
+        if (atualizando) {
+            evento.preventDefault();
+        }
+    });
+}

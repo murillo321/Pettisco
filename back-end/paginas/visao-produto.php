@@ -10,7 +10,7 @@
 
     $idUser = $_SESSION['id_user'];
 
-    if (!isset($_GET['produto']) || !ctype_digit($_GET['produto'])) {
+    if (!isset($_GET['produto'])) {
     header('Location: produtos.php');
     exit();
 }
@@ -24,8 +24,7 @@ $sqlProduto->execute(['produto' => $idProduto]);
 $infoProduto = $sqlProduto->fetch(PDO::FETCH_ASSOC);
 
 if (!$infoProduto) {
-    http_response_code(404);
-    echo 'Produto não encontrado.';
+    echo '<h1>Produto não encontrado.</h1>';
     exit();
 }
 
@@ -33,11 +32,11 @@ $mensagemCarrinho = '';
 
 if (isset($_POST['adicionar_carrinho'])) {
     $quantidade = filter_input(INPUT_POST, 'quantidade', FILTER_VALIDATE_INT);
-    $estoque = (int) $infoProduto['quantidade'];
+    $estoque = $infoProduto['quantidade'];
 
     if ($quantidade === false || $quantidade < 1) {
         $mensagemCarrinho = 'Informe uma quantidade válida.';
-        header('Location:visao-produtophp?produto=1');
+        header("Location:visao-produto.php?produto=$idProduto");
     } elseif ($quantidade > $estoque) {
         $mensagemCarrinho = 'Quantidade maior que o estoque disponível.';
     } else {
@@ -86,40 +85,45 @@ if (isset($_POST['adicionar_carrinho'])) {
         
     ?>
     <main>
-        <section class="imagens">
-            <img src="<?php echo htmlspecialchars($infoProduto['img_url'] ?: '../../front-end/img/produtos/produto-sem-foto.png'); ?>" alt="Imagem do produto <?php echo htmlspecialchars($infoProduto['nome']); ?>">
-        </section>
-        <section class="descricao-produto">
-            <h1 class="nome-produto"><?php echo htmlspecialchars($infoProduto['nome'] ?: 'Produto sem nome!'); ?></h1>
-            <h2 class="descricao-produto"><?php echo htmlspecialchars($infoProduto['descricao'] ?: 'Produto sem descrição'); ?></h2>  
-            <section>
-                <h3>Quantidade em disponível:</h3>
-                <p class="estoque"><?php echo $infoProduto['quantidade']?></p>
-            </section>
-            <section>
-                <h4>Preço:</h4>
-                <p class="preco"><?php echo 'R$ '.$infoProduto['preco_venda']; ?></p>
+        <section class="informacoes">
+            <section class="imagens">
+                <img src="<?php echo htmlspecialchars($infoProduto['img_url'] ?: '../../front-end/img/produtos/produto-sem-foto.png'); ?>" alt="Imagem do produto <?php echo htmlspecialchars($infoProduto['nome']); ?>">
             </section>
 
-            <form action="" method="POST" name="quantidade-compra">
-                <button type="button" id="diminuir">-</button>
-                <input type="number" id="quantidade" name="quantidade" value="1" min="1" max="<?php echo (int) $infoProduto['quantidade']; ?>" required >
-                <button type="button" id="aumentar">+</button>
-                <button type="submit" name="adicionar_carrinho" value="1">
-                    Adicionar à carrinho
-                </button>
-            </form>
-            <?php if ($mensagemCarrinho !== ''): ?>
-                <p id="mensagem-carrinho"><?php echo htmlspecialchars($mensagemCarrinho); ?></p>
-            <?php endif; ?>
+            <section class="informacoes-produto">
+                <h1 class="nome-produto"><?php echo htmlspecialchars($infoProduto['nome'] ?: 'Produto sem nome!'); ?></h1>
+
+                <section>
+                    <h3><?php echo $infoProduto['quantidade']?> disponíveis</h3>
+                    <h4><?php echo 'R$ '.$infoProduto['preco_venda']; ?></h4>
+                </section>
+                <p class="resumo-produto"><?php echo htmlspecialchars($infoProduto['resumo_descricao'] ?: 'Produto sem descrição'); ?></p>
+
+                <form action="" method="POST" name="quantidade-compra">
+                    <button type="button" id="diminuir">-</button>
+                    <input type="number" id="quantidade" name="quantidade" value="1" min="1" max="<?php echo (int) $infoProduto['quantidade']; ?>" required >
+                    <button type="button" id="aumentar">+</button>
+                    <button type="submit" name="adicionar_carrinho" value="1">
+                        Adicionar à carrinho
+                    </button>
+                </form>
+                <?php if ($mensagemCarrinho !== ''): ?>
+                    <p id="mensagem-carrinho"><?php echo htmlspecialchars($mensagemCarrinho); ?></p>
+                    <?php endif; ?>
+            </section>
+        </section>
+        <section class="descricao-produto">
+            <p><?=$infoProduto['descricao']?></p>
         </section>
     <?php
         } else {
             echo'<h1>Produto indisponível</h1>';
         }
     ?>
-    <a href="produtos.php">Voltar</a>
+
+    <a class="btn-voltar" href="produtos.php"><b>Voltar</b></a>
     </main>
+
     <script>
         const quantidade = document.getElementById('quantidade');
         const diminuir = document.getElementById('diminuir');

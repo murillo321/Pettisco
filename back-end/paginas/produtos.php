@@ -51,7 +51,6 @@
             break;
     }
 
-    // --- Monta a query final ---
     $sql = "SELECT p.id_produto, p.nome, p.img_url, p.preco_venda, c.id_categoria
             FROM produtos AS p
             INNER JOIN categoria AS c ON p.id_categoria = c.id_categoria

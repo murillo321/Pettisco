@@ -1,5 +1,5 @@
 <?php
-$fotoHeader = '../../front-end/img/avatar-sem-foto.svg';
+$fotoHeader = '';
 $contador = (int) ($_SESSION['quantidade_carrinho'] ?? 0);
 
 if (!empty($_SESSION['id_user'])) {
@@ -14,8 +14,8 @@ if (!empty($_SESSION['id_user'])) {
 }
 ?>
 <header class="site-header">
-    <div class="site-header-conteudo">
-        <a class="site-header-logo" href="home.php" aria-label="Pettisco — página inicial">
+    <section class="site-header-conteudo">
+        <a class="site-header-logo" href="home.php">
             <img src="../../front-end/img/logos/logo-fundo-escuro-deitada.png" alt="Pettisco" width="180" height="70">
         </a>
         <form class="site-header-busca" action="pesquisageral.php" method="get" role="search" aria-label="Pesquisar produtos">
@@ -34,10 +34,10 @@ if (!empty($_SESSION['id_user'])) {
                 <span class="site-header-contador" aria-hidden="true"><?php echo $contador?></span>
             </a>
             <a class="site-header-perfil" href="perfil.php">
-                <img src="<?= htmlspecialchars($fotoHeader) ?>" alt="Foto do usuário" width="44" height="44" onerror="this.onerror=null;this.src='../../front-end/img/perfil/usuario/avatar-sem-foto.svg';">
+                <img src="<?=$fotoHeader ?: '../../front-end/img/perfil/usuario/usuario-sem-foto.png' ?>" alt="Foto do usuário" width="44" height="44">
             </a>
         </nav>
-    </div>
+    </section>
 </header>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script>
