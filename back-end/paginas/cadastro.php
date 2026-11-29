@@ -117,7 +117,10 @@
     <title>Pettisco - Cadastro</title>
 </head>
 <body>
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/miguel
     <main class="cadastro">
         <section class="painel-esquerdo">
             <section class="conteudo">

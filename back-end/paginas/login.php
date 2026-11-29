@@ -77,7 +77,11 @@
                         $_SESSION['cadastro_concluido'] = true;
                         $_SESSION['id_user'] = $dadosCpf['id_user'];
                         if($dadosCpf['adm'] == true) {
+<<<<<<< HEAD
                             $_SESSION['adm'] = true;
+=======
+                            $_SESSION['adm'] == true;
+>>>>>>> origin/miguel
                             header('Location:/adm/adm.php');
                         } else{
                             header('Location: home.php');

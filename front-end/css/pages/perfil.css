@@ -1,0 +1,421 @@
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+body {
+    background-color: var(--beje);
+    color: var(--cinza);
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+main button,
+main input[type="submit"] {
+    min-height: var(--altura-botao);
+    padding: 0 var(--espaco-grande);
+    border: none;
+    border-radius: var(--raio-pequeno);
+    background-color: var(--laranja);
+    color: var(--branco);
+    font-size: var(--tamanho-texto-pequeno);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+main button:hover,
+main input[type="submit"]:hover {
+    background-color: var(--outrolaranja);
+}
+
+.fechar-modal {
+    display: block;
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 100%;
+    background-color: var(--azul);
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+.fechar-modal:hover {
+    background-color: var(--azul);
+}
+
+.perfil-usuario {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--espaco-grande);
+    background-color: var(--beje-claro);
+    border-radius: var(--raio-grande);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.foto-usuario {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: 4px solid var(--outrobeje);
+    border-radius: 50%;
+    margin-bottom: var(--espaco-padrao);
+}
+
+.nome-usuario {
+    color: var(--azul);
+    font-size: var(--tamanho-subtitulo);
+    margin: 5px 0;
+}
+
+.perfil-usuario p {
+    color: #777;
+    font-size: var(--tamanho-texto);
+    margin: 5px 0;
+}
+
+dialog {
+    width: var(--largura-modal);
+    max-width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: var(--espaco-grande);
+    border: none;
+    border-radius: var(--raio-grande);
+    background-color: var(--beje-claro);
+    color: var(--cinza);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+dialog h2 {
+    color: var(--azul);
+    text-align: center;
+    font-size: var(--tamanho-subtitulo);
+    margin-top: 0;
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-pequeno);
+}
+
+dialog label {
+    color: var(--azul);
+    font-weight: bold;
+    margin-top: var(--espaco-pequeno);
+}
+
+dialog input:not([type="submit"]):not([type="file"]),
+dialog select {
+    width: 100%;
+    min-height: var(--altura-botao);
+    box-sizing: border-box;
+    padding: var(--espaco-medio);
+    border: 1px solid var(--cinza-claro);
+    border-radius: var(--raio-pequeno);
+    background-color: var(--branco);
+    font-size: var(--tamanho-texto);
+    outline: none;
+}
+
+dialog input:focus,
+dialog select:focus {
+    border-color: var(--laranja);
+}
+
+dialog input[type="submit"] {
+    margin-top: var(--espaco-padrao);
+}
+
+#modal form > label:has(img) {
+    align-self: center;
+}
+
+#modal form > label img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 3px solid var(--outrobeje);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.requisitos-senha {
+    padding: var(--espaco-padrao);
+    border-radius: var(--raio-padrao);
+    background-color: var(--beje);
+}
+
+.requisitos-senha p {
+    color: var(--azul);
+    font-weight: bold;
+}
+
+.requisitos-senha ul {
+    padding-left: 20px;
+    font-size: var(--tamanho-texto-pequeno);
+}
+
+.requisitos-senha li {
+    margin-bottom: var(--espaco-minimo);
+}
+
+#modal a {
+    color: #c94b3c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#modal a:hover {
+    text-decoration: underline;
+}
+
+.secao-pets {
+    margin-top: var(--espaco-grande);
+}
+
+.titulo-pets {
+    color: var(--azul);
+    font-size: var(--tamanho-subtitulo);
+    margin-bottom: var(--espaco-padrao);
+}
+
+.botao-cadastrar-pet {
+    margin-bottom: var(--espaco-grande);
+}
+
+.lista-pets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: var(--espaco-grande);
+    margin-top: var(--espaco-grande);
+}
+
+.card-pet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--espaco-grande);
+    border-radius: var(--raio-grande);
+    background-color: var(--beje-claro);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-pet:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.foto-pet {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: var(--raio-padrao);
+    margin-bottom: var(--espaco-padrao);
+}
+
+.card-pet h3 {
+    color: var(--azul);
+    font-size: 20px;
+    margin: 5px 0 var(--espaco-medio);
+}
+
+.card-pet p {
+    width: 100%;
+    color: var(--cinza);
+    font-size: var(--tamanho-texto-pequeno);
+    margin: 5px 0;
+}
+
+.card-pet button {
+    width: 100%;
+    margin-top: var(--espaco-padrao);
+}
+
+.card-pet form {
+    width: 100%;
+}
+
+.card-pet form input[type="submit"] {
+    width: 100%;
+    margin-top: var(--espaco-pequeno);
+    background-color: #c94b3c;
+}
+
+.card-pet form input[type="submit"]:hover {
+    background-color: #a9362a;
+}
+
+#modalEditar > img {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 3px solid var(--outrobeje);
+    border-radius: 50%;
+    margin: var(--espaco-padrao) auto;
+}
+
+#modalEditar > h3 {
+    color: var(--azul);
+    text-align: center;
+}
+
+/* Alinhamento do formulário de configurar perfil */
+#modal form {
+    width: 100%;
+    align-items: flex-start;
+}
+
+/* Mantém a foto centralizada */
+#modal form > label:has(img) {
+    align-self: center;
+}
+
+/* Mantém os campos ocupando a largura disponível */
+#modal form > input:not([type="submit"]):not([type="file"]),
+#modal form > select {
+    width: 100%;
+}
+
+.campo-imagem img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 100%;
+    border: 2px solid var(--outrobeje);
+    background-color: var(--beje);
+}
+
+.campo-imagem input[type="file"] {
+    display: none;
+}
+
+.btn-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-pequeno);
+    min-height: var(--altura-botao);
+    padding: 0 var(--espaco-padrao);
+    background-color: var(--azul);
+    color: var(--branco);
+    border-radius: var(--raio-pequeno);
+    font-size: var(--tamanho-texto-pequeno);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-imagem:hover {
+    background-color: #185563;
+}
+
+.campo-imagem span {
+    font-size: var(--tamanho-texto-pequeno);
+    color: var(--cinza);
+    text-align: center;
+}
+
+.foto-preview {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--laranja);
+    transition: 0.2s;
+}
+
+.foto-preview:hover {
+    opacity: 0.8;
+}
+
+.campo-imagem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 auto 20px;
+}
+
+.foto-preview {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.btn-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    main {
+        width: 95%;
+        margin: var(--espaco-grande) auto;
+    }
+
+    .perfil-usuario {
+        padding: var(--espaco-padrao);
+    }
+
+    .lista-pets {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: var(--espaco-padrao);
+    }
+
+    .card-pet {
+        padding: var(--espaco-padrao);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .lista-pets {
+        grid-template-columns: 1fr;
+    }
+
+    .foto-pet {
+        width: 110px;
+        height: 110px;
+    }
+
+    dialog {
+        padding: var(--espaco-padrao);
+    }
+
+}
