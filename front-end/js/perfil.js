@@ -143,3 +143,121 @@
                 }
             });
         }
+
+        const inputImagem = document.querySelector('#foto_pet');
+        const previewImagem = document.querySelector('#previewFotoPet');
+        const nomeArquivo = document.querySelector('#nomeArquivo');
+
+        const imagemPadrao = previewImagem.src;
+
+        inputImagem.addEventListener('change', function() {
+
+            const arquivo = this.files[0];
+
+            if (arquivo) {
+
+                // Verifica se é uma imagem
+                if (!arquivo.type.startsWith('image/')) {
+                    alert('Selecione um arquivo de imagem válido!');
+                    this.value = '';
+                    previewImagem.src = imagemPadrao;
+                    nomeArquivo.textContent = 'Nenhuma imagem selecionada';
+                    return;
+                }
+
+                // Exibe o nome do arquivo
+                nomeArquivo.textContent = arquivo.name;
+
+                // Cria a pré-visualização
+                const leitor = new FileReader();
+
+                leitor.onload = function(e) {
+                    previewImagem.src = e.target.result;
+                };
+
+                leitor.readAsDataURL(arquivo);
+
+            } else {
+                previewImagem.src = imagemPadrao;
+                nomeArquivo.textContent = 'Nenhuma imagem selecionada';
+            }
+
+        });
+
+        const inputFoto = document.getElementById('foto_perfil');
+        const previewFoto = document.getElementById('previewFotoPerfil');
+
+        if (inputFoto && previewFoto) {
+
+            const fotoAtual = previewFoto.src;
+
+            inputFoto.addEventListener('change', function () {
+
+                const arquivo = inputFoto.files[0];
+
+                if (!arquivo) {
+                    previewFoto.src = fotoAtual;
+                    return;
+                }
+
+                if (!arquivo.type.startsWith('image/')) {
+                    alert('Selecione uma imagem válida!');
+                    inputFoto.value = '';
+                    previewFoto.src = fotoAtual;
+                    return;
+                }
+
+                const novaFoto = URL.createObjectURL(arquivo);
+
+                previewFoto.src = novaFoto;
+            });
+        }
+
+        const inputFotoPet = document.getElementById('editarFotoPet');
+        const previewFotoPet = inputFotoPet.closest('.campo-imagem').querySelector('img');
+
+        if (inputFotoPet && previewFotoPet) {
+
+            const fotoAtualPet = previewFotoPet.src;
+
+            inputFotoPet.addEventListener('change', function () {
+
+                const arquivo = inputFotoPet.files[0];
+
+                if (!arquivo) {
+                    previewFotoPet.src = fotoAtualPet;
+                    return;
+                }
+
+                if (!arquivo.type.startsWith('image/')) {
+                    alert('Selecione uma imagem válida!');
+                    inputFotoPet.value = '';
+                    previewFotoPet.src = fotoAtualPet;
+                    return;
+                }
+
+                previewFotoPet.src = URL.createObjectURL(arquivo);
+            });
+        }
+
+        // Pré-visualização da imagem na edição
+        const inputEditarImagem = document.getElementById('editarFotoPet');
+        const previewEditarImagem = document.getElementById('editarImagemPet');
+
+        if (inputEditarImagem && previewEditarImagem) {
+
+            inputEditarImagem.addEventListener('change', function() {
+
+                const arquivo = this.files[0];
+
+                if (!arquivo) return;
+
+                if (!arquivo.type.startsWith('image/')) {
+                    alert('Selecione uma imagem válida!');
+                    this.value = '';
+                    return;
+                }
+
+                previewEditarImagem.src = URL.createObjectURL(arquivo);
+            });
+        }

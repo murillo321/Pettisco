@@ -84,7 +84,7 @@
 
                 <?php if ($mes_anterior >= new DateTime(date('Y-m-01'))): //verifica se mês anterior n é anterior ao atual?>
                     <a href="?mes=<?= $mes_anterior->format('n') ?>&ano=<?= $mes_anterior->format('Y') ?>"><!--passa os dados do mês para a URL-->
-                        <
+                       <i data-lucide="chevron-left"></i>
                     </a>
                 <?php else: ?>
                     <span></span>
@@ -95,7 +95,7 @@
                 </h2>
 
                 <a href="?mes=<?= $proximo_mes->format('n') ?>&ano=<?= $proximo_mes->format('Y') ?>">
-                    >
+                    <i data-lucide="chevron-right"></i>
                 </a>
 
             </header>

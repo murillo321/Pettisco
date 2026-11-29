@@ -1,5 +1,7 @@
 <?php
-    session_start();
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     $id_user = $_SESSION['id_user'];
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
@@ -11,6 +13,7 @@
     $stmt = $pdo->prepare($select_servicos);
     $stmt->execute();
     $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $qntd_servicos = count($servicos);
 
    if(isset($_POST['cadastrar_servico'])){
         $nome = $_POST['nome'];
@@ -18,6 +21,7 @@
 
         if(empty($nome) || empty($descricao)){
             echo '<script>alert("Preencha todos os campos!")</script>';
+            echo '<script>window.location.href = "servicos_geral.php"</script>';
             exit;
         }
 
@@ -29,7 +33,7 @@
                 ':descricao' => $descricao
             ]);
 
-            header('location: crud_servicos.php');
+            echo '<script>window.location.href = "servicos_geral.php"</script>';
         } catch (PDOException $e) {
             echo 'Erro ao inserir: ' . $e->getMessage();
         }
@@ -43,7 +47,7 @@
             $stmt = $pdo->prepare($deletar);
             $stmt->execute([':id_servico' => $id_servico]);
 
-            header('location: crud_servicos.php');
+            echo '<script>window.location.href = "servicos_geral.php"</script>';
         } catch (PDOException $e){
             echo 'Erro ao excluir: ' . $e->getMessage();
         }
@@ -76,7 +80,7 @@
                 ':id_servico' => $id_servico
             ]);
 
-            header('location: crud_servicos.php');
+            echo '<script>window.location.href = "servicos_geral.php"</script>';
         } catch(PDOException $e){
             echo 'Erro ao atualizar: ' . $e->getMessage();
         }
@@ -90,39 +94,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../../front-end/css/main.css">
+    <link rel="stylesheet" href="../../../front-end/css/pages/adm.css">
     <link rel="shortcut icon" href="../../../front-end/img/logos/favicon.ico" type="image/x-icon"> 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <title>Pettisco - Serviços</title>
+    <style>
+        .abrirEditarServico {
+            border: none;
+            border-radius: 7px;
+            padding: 8px 13px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            background-color: var(--azul);
+        }
+
+        .abrirEditarServico:hover {
+            background-color: #185563;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Central de Serviços</h1>
-    </header>
     <main>
-        <section>
-            <button id="abrirModal">Cadastrar Serviço +</button>
+        <section class="acoes-admin">
+            <button id="abrirModal" class="btn-cadastrar">Cadastrar Serviço +</button>
         </section>
-
+        <p class="quantidade_admin">
+            <?= htmlspecialchars($qntd_servicos) ?> Serviços cadastrados
+        </p>
         <section>
-            <dialog id="modal">
-                <button id="fecharModal">x</button>
+            <dialog id="modal" class="modal-admin">
+                <button id="fecharModal" class="fechar-modal">x</button>
 
-                <h3>Cadastre um serviço aqui:</h3>
+                <h2>Cadastre um serviço aqui:</h2>
 
-                <form action="#" method="POST">
-                    <label for="nome">Digite o nome do serviço:</label><br>
-                    <input type="text" id="nome" name="nome" required><br>
+                <form action="#" method="POST" class="form-admin">
+                    <label for="nome">Digite o nome do serviço:</label>
+                    <input type="text" id="nome" name="nome" required>
 
-                    <label for="descricao">Digite a descrição do serviço:</label><br>
-                    <textarea name="descricao" id="descricao"></textarea><br><br>
+                    <label for="descricao">Digite a descrição do serviço:</label>
+                    <textarea name="descricao" id="descricao"></textarea>
 
                     <input type="submit" name="cadastrar_servico" value="Cadastrar">
                 </form>
             </dialog>
         </section>
 
-        <section>
-            <table>
+        <section class="tabela-container">
+            <table class="tabela-admin">
                 <h3>Serviços:</h3>
                 <thead>
                     <tr>
@@ -143,7 +164,7 @@
                             <td>
                                 <form action="#" method="POST">
                                     <input type="hidden" name="id_servico" value="<?= $servico['id_servico'] ?>">
-                                    <button type="submit" name="excluir_servico">Excluir</button>
+                                    <button type="submit" name="excluir_servico" class="btn-excluir">Excluir</button>
                                 </form>
                             </td>
                             <td>
@@ -161,19 +182,19 @@
         </section>
 
         <section>
-            <dialog id="editarServico">
-                <button id="fecharEditarServico">x</button>
+            <dialog id="editarServico" class="modal-admin">
+                <button id="fecharEditarServico" class="fechar-modal">x</button>
 
-                <h3>Edite o serviço aqui:</h3>
+                <h2>Edite o serviço aqui:</h2>
 
-                <form action="#" method="POST">
+                <form action="#" method="POST" class="form-admin">
                     <input type="hidden" id="editarIdServico" name="id_servico"> 
 
-                    <label for="editarNomeServico">Digite o nome do serviço:</label><br>
-                    <input type="text" id="editarNomeServico" name="novo_nome" required><br>
+                    <label for="editarNomeServico">Digite o nome do serviço:</label>
+                    <input type="text" id="editarNomeServico" name="novo_nome" required>
 
-                    <label for="editarDescricao">Digite a descrição do serviço:</label><br>
-                    <textarea name="nova_descricao" id="editarDescricao"></textarea><br><br>
+                    <label for="editarDescricao">Digite a descrição do serviço:</label>
+                    <textarea name="nova_descricao" id="editarDescricao"></textarea>
 
                     <input type="submit" name="editar_servico" value="Salvar">
                 </form>

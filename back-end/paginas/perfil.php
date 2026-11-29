@@ -285,15 +285,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../front-end/css/main.css">
+    <link rel="stylesheet" href="../../front-end/css/pages/perfil.css">
     <link rel="shortcut icon" href="../../front-end/img/logos/favicon.ico" type="image/x-icon"> 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-    <style>
-        img{
-            width: 200px;
-            height: auto;
-            border-radius: 100%
-        }
-    </style>
     <title>Pettisco - Perfil</title>
 </head>
 <body>
@@ -301,39 +295,43 @@
     <?php require_once __DIR__ . '/../componentes/header.php'; ?>
     
     <main>
-        <section>
+        <section class="perfil-usuario">
             <?php if($usuario['foto_url'] == null): ?>
-                <img src="../../front-end/img/perfil/usuario/usuario-sem-foto.png">
+                <img src="../../front-end/img/perfil/usuario/usuario-sem-foto.png" class="foto-usuario">
             <?php else:?>
-                <img src="../../front-end/<?= htmlspecialchars($usuario['foto_url']) ?>" alt="Foto do usuario <?= $usuario['username'] ?>">
+                <img src="../../front-end/<?= htmlspecialchars($usuario['foto_url']) ?>" class="foto-usuario" alt="Foto do usuario <?= $usuario['username'] ?>">
             <?php endif; ?>
-            <h4><?= htmlspecialchars($usuario['username']) ?></h4>
+            <h4 class="nome-usuario"><?= htmlspecialchars($usuario['username']) ?></h4>
             <p><?= htmlspecialchars($usuario['email']) ?></p>
             <p>CPF: <?= htmlspecialchars($usuario['cpf']) ?></p>
-            <button id="abrirModal" type="button">Configurar Perfil</button>
+            <button id="abrirModal" class="botao-configurar" type="button">Configurar Perfil</button>
 
             <dialog id="modal">
-                <button type="button" id="fecharModal">x</button>
+                <button type="button" id="fecharModal" class="fechar-modal">X</button>
                 <form action="" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="id_user" id="editarId">
+                    <section class="campo-imagem">
+                        <label for="foto_perfil">
+                            <?php if($usuario['foto_url'] == null): ?>
+                                <img src="../../front-end/img/perfil/usuario/usuario-sem-foto.png" id="previewFotoPerfil" alt="Foto de perfil" class="foto-preview">
+                            <?php else: ?>
+                                <img src="../../front-end/<?= htmlspecialchars($usuario['foto_url']) ?> id="previewFotoPerfil" alt="Foto de perfil" class="foto-preview">
+                            <?php endif; ?>
+                        </label>
+                        <label for="foto_perfil" class="btn-imagem">
+                            <i data-lucide="image-plus"></i>
+                            Selecionar imagem
+                        </label>
+                        <input type="file" name="foto_perfil" id="foto_perfil" accept="image/png, image/jpeg, image/webp">
+                    </section>
+                    <label for="editarNome">Nome:</label>
+                    <input type="text" id="editarNome" name="novo_nome" value="<?= htmlspecialchars($usuario['username'])?>" required>
 
-                    <label for="foto_perfil">
-                        <?php if($usuario['foto_url'] == null): ?>
-                            <img src="../../front-end/img/perfil/usuario/usuario-sem-foto.png">
-                        <?php else:?>
-                            <img src="../../front-end/<?= htmlspecialchars($usuario['foto_url']) ?>" alt="Foto do usuario <?= $usuario['username'] ?>">
-                        <?php endif; ?>
-                    </label><br><!--mostrar pré visualização da img com js-->
-                    <input type="file" name="foto_perfil" id="foto_perfil" accept="image/png, image/jpeg, image/webp"><br>
+                    <label for="editarEmail">Email:</label>
+                    <input type="email" id="editarEmail" name="novo_email" value="<?= htmlspecialchars($usuario['email']) ?>" required>
 
-                    <label for="editarNome">Nome:</label><br>
-                    <input type="text" id="editarNome" name="novo_nome" value="<?= htmlspecialchars($usuario['username'])?>" required><br>
-
-                    <label for="editarEmail">Email:</label><br>
-                    <input type="email" id="editarEmail" name="novo_email" value="<?= htmlspecialchars($usuario['email']) ?>" required><br>
-
-                    <label for="editarSenha">Nova senha (deixe em branco para manter):</label><br>
-                    <input type="password" id="editarSenha" minlength="8" placeholder="Mínimo de 8 caracteres" name="nova_senha"><br>
+                    <label for="editarSenha">Nova senha (deixe em branco para manter):</label>
+                    <input type="password" id="editarSenha" minlength="8" placeholder="Mínimo de 8 caracteres" name="nova_senha">
                     <section class="requisitos-senha">
                         <p>Sua senha deve conter:</p>
                         <ul class="rules" id="rules">
@@ -345,42 +343,42 @@
                     </section>
 
                     <label for="confirmarNovaSenha">Confirmar nova senha:</label><br>
-                    <input type="password" id="confirmarNovaSenha"
-                        placeholder="Digite novamente sua senha">
-                    <br>
+                    <input type="password" id="confirmarNovaSenha" placeholder="Digite novamente sua senha">
                     <p id="alertaSenha"></p>
 
                     <a href="../funcoes/deletar_conta.php"
                     onclick="return confirm('Você realmente deseja excluir sua conta?')">
                         Deletar Conta
-                    </a><br><br>
+                    </a>
 
                     <input type="submit" name="editar" value="Salvar">
                 </form>
             </dialog>
         </section>
-        <br>
 
-        <hr>
-
-        <br>
-        <section>
-            <h3>Meus <?= htmlspecialchars($qntd_pets) ?> pets:</h3>
+        <section class="secao-pets">
+            <h3 class="titulo-pets">Meus <?= htmlspecialchars($qntd_pets) ?> pets:</h3>
             <button type="button" id="cadastrarPet">Cadastrar Pet +</button>
-            <dialog id="modalCadastrarPet">
-                <button type="button" id="fecharCadastrarPet">x</button>
+            <dialog id="modalCadastrarPet" class="botao-cadastrar-pet">
+                <button type="button" id="fecharCadastrarPet" class="fechar-modal">X</button>
                 <h2>Cadastrar Pet</h2>
 
                 <form action="../funcoes/cadastrar_pet.php" method="POST" enctype="multipart/form-data">
-                    <label for="foto_pet">Foto do pet:</label><br>
-                    <input type="file" name="foto_pet" id="foto_pet" accept="image/png, image/jpeg, image/webp">
-                    <br>
+                    <section class="campo-imagem">
+                        <img id="previewFotoPet" src="../../front-end/img/perfil/pet/pet-sem-foto.png" alt="Pré-visualização do pet">
 
-                    <label for="nome_pet">Nome:</label><br>
+                        <input type="file" name="foto_pet" id="foto_pet" accept="image/png, image/jpeg, image/webp">
+                        <label for="foto_pet" class="btn-imagem">
+                            <i data-lucide="image-plus"></i>
+                            Selecionar imagem
+                        </label>
+                        <span id="nomeArquivo">Nenhuma imagem selecionada</span>
+                    </section>
+
+                    <label for="nome_pet">Nome:</label>
                     <input type="text" name="nome_pet" id="nome_pet" required>
-                    <br>
 
-                    <label for="especie_pet">Espécie:</label><br>
+                    <label for="especie_pet">Espécie:</label>
                     <select name="especie_pet" id="especie_pet">
                         <option value="">Selecione uma espécie</option>
                         <?php foreach($especies as $especie): ?>
@@ -389,9 +387,8 @@
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <br>
 
-                    <label for="raca_pet">Raça:</label><br>
+                    <label for="raca_pet">Raça:</label>
                     <select name="raca_pet" id="raca_pet" disabled>
                         <option value="">Selecione uma espécie primeiro</option>
                         <?php foreach($racas as $raca): ?>
@@ -400,24 +397,22 @@
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <br>
 
-                    <label for="peso_pet">Peso (kg):</label><br>
+                    <label for="peso_pet">Peso (kg):</label>
                     <input type="number" name="peso_pet" id="peso_pet" step="0.01" min="0">
-                    <br><br>
 
                     <input type="submit" name="cadastrar_pet" value="Cadastrar">
                 </form>
             </dialog>
             <br>
             <?php if($qntd_pets > 0): ?>
-                <section>
+                <section class="lista-pets">
                     <?php foreach($pets as $pet): ?>
                         <article class="card-pet">
                             <?php if($pet['foto_pet_url'] == null): ?>
-                                <img src="../../front-end/img/perfil/pet/pet-sem-foto.png">
+                                <img  class="foto-pet" src="../../front-end/img/perfil/pet/pet-sem-foto.png">
                             <?php else:?>
-                                <img src="../../front-end/<?= htmlspecialchars($pet['foto_pet_url']) ?>" alt="Foto do pet <?= $pet['nome'] ?>">
+                                <img class="foto-pet" src="../../front-end/<?= htmlspecialchars($pet['foto_pet_url']) ?>" alt="Foto do pet <?= $pet['nome'] ?>">
                             <?php endif; ?>
 
                             <h3><?= htmlspecialchars($pet['nome']) ?></h3>
@@ -427,7 +422,7 @@
 
                             <button type="button" class="abrirEditar"
                                 data-idpet="<?= $pet['id_pet'] ?>"
-                                data-nomepet="<?= htmlspecialchars($pet['nome'], ENT_QUOTES) ?>"
+                                data-nomepet="<?= htmlspecialchars($pet['nome']) ?>"
                                 data-especie="<?= $pet['id_especie'] ?>"
                                 data-raca="<?= $pet['id_raca'] ?? '' ?>"
                                 data-peso="<?= $pet['peso'] ?? '' ?>">
@@ -442,31 +437,34 @@
                 </section>
 
                 <dialog id="modalEditar">
-                    <button type="button" id="fecharEditar">x</button>
+                    <button type="button" id="fecharEditar" class="fechar-modal">X</button>
 
                     <h2>Editar Pet</h2>
-
-                    <?php if($pet['foto_pet_url'] == null): ?>
-                        <img src="../../front-end/img/perfil/pet/pet-sem-foto.png">
-                    <?php else:?>
-                        <img src="../../front-end/<?= htmlspecialchars($pet['foto_pet_url']) ?>" alt="Foto do pet <?= $pet['nome'] ?>">
-                    <?php endif; ?>
-
-                    <h3><?= htmlspecialchars($pet['nome']) ?></h3>
 
                     <form action="" method="POST" enctype="multipart/form-data">
                         <input type="hidden" name="id_pet" id="editarIdPet">
 
-                        <label for="editarFotoPet">Foto do pet:</label><br>
-                        <input type="file" name="foto_pet" id="editarFotoPet"
-                            accept="image/png, image/jpeg, image/webp">
-                        <br>
+                        <section class="campo-imagem">
+                            <label for="editarFotoPet">
+                                <?php if($pet['foto_pet_url'] == null): ?>
+                                    <img src="../../front-end/img/perfil/pet/pet-sem-foto.png">
+                                <?php else:?>
+                                    <img src="../../front-end/<?= htmlspecialchars($pet['foto_pet_url']) ?>" alt="Foto do pet <?= $pet['nome'] ?>">
+                                <?php endif; ?>
+                            </label>
+                            <label for="editarFotoPet" class="btn-imagem">
+                                <i data-lucide="image-plus"></i>
+                                Selecionar imagem
+                            </label>
+                            <input type="file" name="foto_pet" id="editarFotoPet" accept="image/png, image/jpeg, image/webp">
+                        </section>
+                        
+                        <h3><?= htmlspecialchars($pet['nome']) ?></h3>
 
-                        <label for="editarNomePet">Nome:</label><br>
+                        <label for="editarNomePet">Nome:</label>
                         <input type="text" name="nome_pet" id="editarNomePet" required>
-                        <br>
 
-                        <label for="editarEspeciePet">Espécie:</label><br>
+                        <label for="editarEspeciePet">Espécie:</label>
 
                         <select name="especie_pet" id="editarEspeciePet" required>
                             <option value="">Selecione uma espécie</option>
@@ -478,9 +476,8 @@
                             <?php endforeach; ?>
 
                         </select>
-                        <br>
 
-                        <label for="editarRacaPet">Raça:</label><br>
+                        <label for="editarRacaPet">Raça:</label>
 
                         <select name="raca_pet" id="editarRacaPet" disabled>
                             <option value="">Selecione uma espécie primeiro</option>
@@ -495,12 +492,9 @@
                             <?php endforeach; ?>
 
                         </select>
-                        <br>
 
                         <label for="editarPesoPet">Peso (kg):</label><br>
-                        <input type="number" name="peso_pet" id="editarPesoPet"
-                            step="0.01" min="0">
-                        <br><br>
+                        <input type="number" name="peso_pet" id="editarPesoPet" step="0.01" min="0">
 
                         <input type="submit" name="editar_pet" value="Salvar alterações">
                     </form>
@@ -512,7 +506,10 @@
     </main>
 
     <?php require_once __DIR__ . '/../componentes/footer.php'; ?>
-
+    
+    <script>
+        lucide.createIcons();
+    </script>
     <script src="../../front-end/js/perfil.js"></script>
 </body>
 </html>

@@ -1,24 +1,36 @@
+body{
+    background-color: var(--beje);
+}
+
 .container {
     width: 90%;
-    max-width: 900px;
+    max-width: 1000px;
     margin: 50px auto;
 }
 
 .container h1 {
+    color: var(--azul, #0B3C49);
+    font-size: 36px;
     margin-bottom: 10px;
 }
 
-.container p {
-    color: #777;
+.container > p {
+    color: #666;
+    font-size: var(--tamanho-texto, 16px);
     margin-bottom: 30px;
 }
 
+/* CALENDÁRIO */
+
 .calendario {
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    background-color: var(--beje-claro, #fffcf6);
+    padding: 30px;
+    border: 1px solid var(--outrobeje, #E8DFD1);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(11, 60, 73, 0.08);
 }
+
+/* CABEÇALHO DO CALENDÁRIO */
 
 .calendario-header {
     display: flex;
@@ -27,19 +39,39 @@
     margin-bottom: 25px;
 }
 
+.calendario-header h2 {
+    color: var(--azul, #0B3C49);
+    font-size: 24px;
+    text-align: center;
+}
+
 .calendario-header a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+
     text-decoration: none;
-    color: #333;
-    font-size: 22px;
-    padding: 8px 12px;
-    border-radius: 6px;
+    color: var(--azul, #0B3C49);
+    background-color: var(--beje, #F6F2EB);
+
+    font-size: 24px;
+    font-weight: bold;
+
+    border-radius: 10px;
+    transition: 0.2s;
 }
 
 .calendario-header a:hover {
-    background-color: #eee;
+    background-color: var(--laranja, #FF9F1C);
+    color: var(--branco, #fff);
 }
 
-.dias-semana,.dias {
+/* DIAS DA SEMANA E DIAS DO MÊS */
+
+.dias-semana,
+.dias {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 10px;
@@ -52,16 +84,21 @@
 .dias-semana span {
     text-align: center;
     font-weight: bold;
-    color: #777;
+    color: var(--azul, #0B3C49);
+    padding: 10px 0;
 }
+
+/* DIAS */
 
 .dia {
     min-height: 65px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
+
+    border-radius: 10px;
     font-size: 16px;
+    font-weight: 600;
 }
 
 .vazio {
@@ -69,54 +106,48 @@
 }
 
 .indisponivel {
-    background-color: #eee;
+    background-color: var(--beje, #F6F2EB);
     color: #aaa;
+    border: 1px solid var(--outrobeje, #E8DFD1);
 }
 
 .disponivel {
-    background-color: #e2f5e8;
-    color: #258344;
+    border: 1px solid transparent;
+    background-color: #e5f0ed;
+    color: var(--azul, #0B3C49);
+
     text-decoration: none;
     cursor: pointer;
     transition: 0.2s;
 }
 
 .disponivel:hover {
-    background-color: #258344;
-    color: white;
+    background-color: var(--azul, #0B3C49);
+    color: var(--branco, #fff);
+    border-color: var(--azul, #0B3C49);
+    transform: translateY(-2px);
 }
 
-@media (max-width: 600px) {
-    .container {
-        width: 95%;
-        margin: 25px auto;
-    }
-
-    .calendario {
-        padding: 12px;
-    }
-
-    .dias-semana,.dias {
-        gap: 5px;
-    }
-
-    .dia {
-        min-height: 45px;
-        font-size: 14px;
-    }
-}
+/* MODAL DE HORÁRIOS */
 
 .modal-horarios {
-    border: none;
-    border-radius: 12px;
+    border: 1px solid var(--outrobeje, #E8DFD1);
+    border-radius: 16px;
     padding: 0;
+
     width: 90%;
-    max-width: 450px;
+    max-width: 440px;
     margin: auto;
+
+    background-color: var(--beje-claro, #fffcf6);
+    color: var(--cinza, #252525);
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
 }
 
 .modal-horarios::backdrop {
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(11, 60, 73, 0.55);
+    backdrop-filter: blur(3px);
 }
 
 .modal-conteudo {
@@ -125,50 +156,139 @@
 }
 
 .modal-conteudo h2 {
-    margin-bottom: 10px;
+    color: var(--azul, #0B3C49);
+    font-size: 23px;
+    margin-bottom: 12px;
 }
 
 #dataSelecionada {
     color: #777;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    font-size: 15px;
 }
+
+/* BOTÃO FECHAR */
 
 .fechar-modal {
     position: absolute;
-    top: 12px;
-    right: 15px;
+    top: 15px;
+    right: 18px;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     border: none;
-    background: none;
-    font-size: 28px;
+    border-radius: 8px;
+    background-color: var(--beje, #F6F2EB);
+
+    color: var(--azul, #0B3C49);
+    font-size: 22px;
     cursor: pointer;
+    transition: 0.2s;
 }
+
+.fechar-modal:hover {
+    background-color: var(--laranja, #FF9F1C);
+    color: var(--branco, #fff);
+}
+
+/* LISTA DE HORÁRIOS */
 
 .lista-horarios {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 12px;
 }
 
 .horario {
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
+    padding: 14px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
 }
 
 .horario-livre {
-    background: #e2f5e8;
-    color: #258344;
+    background-color: #e5f0ed;
+    color: var(--azul, #0B3C49);
     cursor: pointer;
 }
 
 .horario-livre:hover {
-    background: #258344;
-    color: white;
+    background-color: var(--azul, #0B3C49);
+    color: var(--branco, #fff);
 }
 
 .horario-ocupado {
-    background: #eee;
-    color: #999;
+    background-color: var(--beje, #F6F2EB);
+    color: #aaa;
+    border-color: var(--outrobeje, #E8DFD1);
     cursor: not-allowed;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        margin: 30px auto;
+    }
+
+    .container h1 {
+        font-size: 28px;
+    }
+
+    .calendario {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .calendario-header h2 {
+        font-size: 18px;
+    }
+
+    .calendario-header a {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+
+    .dias-semana,
+    .dias {
+        gap: 5px;
+    }
+
+    .dias-semana span {
+        font-size: 12px;
+    }
+
+    .dia {
+        min-height: 45px;
+        font-size: 13px;
+        border-radius: 7px;
+    }
+
+    .modal-conteudo {
+        padding: 25px 18px;
+    }
+
+    .modal-conteudo h2 {
+        font-size: 20px;
+    }
+
+    .lista-horarios {
+        gap: 8px;
+    }
+
+    .horario {
+        padding: 12px 5px;
+        font-size: 13px;
+    }
 }

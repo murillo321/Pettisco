@@ -205,6 +205,7 @@
         $stmt = $pdo->prepare($select_produtos);
         $stmt->execute();
         $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $qntd_produtos = count($produtos);
 
         $select_categorias = "select id_categoria, nome_categoria from categoria where ativo = 1 order by nome_categoria;";
         $stmt = $pdo->prepare($select_categorias);
@@ -221,47 +222,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../front-end/css/main.css">
+    <link rel="stylesheet" href="../../../front-end/css/pages/adm.css">
+    <link rel="shortcut icon" href="../../../front-end/img/logos/favicon.ico" type="image/x-icon"> 
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <title>Pettisco - Produtos</title>
+    <style>
+        .img-produto{
+            border-radius: 10px;
+        }
+
+        #previewProduto {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid var(--azul);
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>
-            Central de Produtos
-        </h1>
+    <header class="titulo-admin">
+        <h1>Central de Produtos</h1>
     </header>
     <main>
-        <section>
-            <button id="abrirModal">Cadastrar Produtos +</button>
+        <section class="acoes-admin">
+            <button id="abrirModal" class="btn-cadastrar">Cadastrar Produtos +</button>
         </section>
-        <dialog id="modal">
-            <button id="fecharModal">X</button>
+        <p class="quantidade-admin">
+            <?= htmlspecialchars($qntd_produtos) ?> Produtos cadastrados
+        </p>
+        <dialog id="modal" class="modal-admin">
+            <button id="fecharModal" class="fechar-modal">X</button>
             <h3>Cadastre um produto</h3>
-            <form action="#" method="POST" enctype="multipart/form-data">
-                <label for="img">Selecione uma imagem:</label><br><!--mostrar pré visualização da img com js-->
-                <input type="file" name="img" id="img" accept="image/png, image/jpeg, image/webp" required><br>
+            <form action="#" method="POST" enctype="multipart/form-data" class="form-admin">
+                <section class="campo-imagem">
+                    <label for="img">
+                        <img src="../../../front-end/img/produtos/produto-sem-foto.png" id="previewProduto" alt="Pré-visualização do produto">
+                    </label>
+                    <input type="file" name="img" id="img" accept="image/png, image/jpeg, image/webp" required>
+                    <label for="img" class="btn-imagem">
+                        <i data-lucide="image-plus"></i>
+                        Selecionar imagem
+                    </label>
+                </section>
 
-                <label for="nome">Digite um nome:</label><br>
-                <input type="text" id="nome" name="nome" required><br>
+                <label for="nome">Digite um nome:</label>
+                <input type="text" id="nome" name="nome" required>
 
-                <label for="descricao">Digite a descrição:</label><br>
-                <textarea id="descricao" name="descricao" required></textarea><br>
+                <label for="descricao">Digite a descrição:</label>
+                <textarea id="descricao" name="descricao" required></textarea>
 
-                <label for="resumo_descricao">Digite um resumo da descrição:</label><br>
-                <input type="text" id="resumo_descricao" name="resumo_descricao" required><br>
+                <label for="resumo_descricao">Digite um resumo da descrição:</label>
+                <input type="text" id="resumo_descricao" name="resumo_descricao" required>
 
-                <label for="qntd">Digite a quantidade:</label><br>
-                <input type="number" id="qntd" name="qntd" required><br>
+                <label for="qntd">Digite a quantidade:</label>
+                <input type="number" id="qntd" name="qntd" required>
 
-                <label for="preco_custo">Digite o custo:</label><br><!--talvez fazer um js maneiro pra deixar como money-->
-                <input type="number" step="0.01" id="preco_custo" name="preco_custo" required><br>
+                <label for="preco_custo">Digite o custo:</label>
+                <input type="number" step="0.01" id="preco_custo" name="preco_custo" required>
 
-                <label for="preco_venda">Digite o preço de venda:</label><br><!--talvez fazer um js maneiro pra deixar como money-->
-                <input type="number" step="0.01" id="preco_venda" name="preco_venda" required><br>
+                <label for="preco_venda">Digite o preço de venda:</label>
+                <input type="number" step="0.01" id="preco_venda" name="preco_venda" required>
 
-                <label for="tipo">Digite o tipo:</label><br>
-                <input type="text" id="tipo" name="tipo" required><br>
+                <label for="tipo">Digite o tipo:</label>
+                <input type="text" id="tipo" name="tipo" required>
 
-                <label for="categoria">Categoria do produto:</label><br>
+                <label for="categoria">Categoria do produto:</label>
                 <select name="id_categoria" id="categoria" required>
                     <option value="">Selecione uma categoria</option>
                     <?php foreach ($categorias as $categoria): ?>
@@ -269,14 +297,14 @@
                             <?= htmlspecialchars($categoria['nome_categoria']) ?>
                         </option>
                     <?php endforeach; ?>
-                </select><br><br>
+                </select>
 
                 <input type="submit" name="cadastrar" value="Cadastrar">
             </form>
         </dialog>
         <br>
-        <section>
-            <table>
+        <section class="tabela-container">
+            <table class="tabela-admin">
                 <thead>
                     <tr>
                         <td>ID</td>
@@ -308,10 +336,16 @@
                     ?>
                         <tr>
                             <td> <?= htmlspecialchars($produto['id_produto']) ?> </td>
-                            <td> <img src="../../../front-end/<?= htmlspecialchars($produto['img_url']) ?>" alt="Foto do produto <?= $produto['nome'] ?>"> </td>
+                            <td>
+                                <?php if($produto['img_url'] == null): ?>
+                                    <img class="img-produto" src="../../../front-end/img/produtos/produto-sem-foto.png">
+                                <?php else:?>
+                                   <img class="img-produto" src="../../../front-end/<?= htmlspecialchars($produto['img_url']) ?>" alt="Foto do produto <?= $produto['nome'] ?>">
+                                <?php endif; ?>
+                            </td>
                             <td> <?= htmlspecialchars($produto['nome']) ?> </td>
                             <td> <?= htmlspecialchars($produto['descricao']) ?> </td>
-                            <td> <?= htmlspecialchars($produto['resumo_descricao']) ?> </td>
+                            <td> <?= htmlspecialchars($produto['resumo_descricao'] ?? 'Produto sem descrição') ?> </td>
                             <td> <?= htmlspecialchars($produto['quantidade']) ?> </td>
                             <td>R$ <?= number_format($produto['preco_custo'], 2, ',', '.') ?> </td>
                             <td>R$ <?= number_format($produto['preco_venda'], 2, ',', '.') ?> </td>
@@ -322,7 +356,7 @@
                             <td>
                                 <form action="#" method="POST">
                                     <input type="hidden" name="id_produto" value="<?= $produto['id_produto'] ?>">
-                                    <button type="submit" name="excluir">Excluir</button>
+                                    <button type="submit" name="excluir" class="btn-excluir">Excluir</button>
                                 </form>
                             </td>
                             <td>
@@ -346,14 +380,26 @@
             </table>
         </section>
         <section>
-            <dialog id="modalEditar">
-                <button type="button" id="fecharEditar">X</button>
+            <dialog id="modalEditar" class="modal-admin">
+                <button type="button" id="fecharEditar" class="fechar-modal">X</button>
                 <h3>Editar produtos</h3>
-                <form action="#" method="POST" enctype="multipart/form-data">
+                <form action="#" method="POST" enctype="multipart/form-data" class="form-admin">
                     <input type="hidden" name="id_produto" id="editarId">
 
-                    <label for="img">Selecione uma imagem:</label><br><!--mostrar pré visualização da img com js-->
-                    <input type="file" name="img" id="img" accept="image/png, image/jpeg, image/webp"><br>
+                    <section class="campo-imagem">
+                        <label for="editarImg">
+                            <?php if($produto['img_url'] == null): ?>
+                                <img id="previewEditarProduto" class="img-produto" src="../../../front-end/img/produtos/produto-sem-foto.png">
+                            <?php else:?>
+                               <img id="previewEditarProduto" class="img-produto" src="../../../front-end/<?= htmlspecialchars($produto['img_url']) ?>" alt="Foto do produto <?= $produto['nome'] ?>">
+                            <?php endif; ?>
+                        </label>
+                        <input type="file" name="img" id="editarImg" accept="image/png, image/jpeg, image/webp" required>
+                        <label for="editarImg" class="btn-imagem">
+                            <i data-lucide="image-plus"></i>
+                            Selecionar imagem
+                        </label>
+                    </section>
 
                     <label for="editarNome">Digite um nome:</label><br>
                     <input type="text" id="editarNome" name="novo_nome" required><br>
@@ -399,6 +445,8 @@
         
     </main>
     <script>
+        lucide.createIcons();
+
         const btnAbrirModal = document.getElementById('abrirModal');
         const modal = document.getElementById('modal');
         const btnFecharModal = document.getElementById('fecharModal');
@@ -427,6 +475,44 @@
         });
 
         btnFecharEditar.addEventListener('click', () => modalEditar.close());
+
+        const inputImagemProduto = document.getElementById('img');
+        const previewProduto = document.getElementById('previewProduto');
+
+        if (inputImagemProduto && previewProduto) {
+            inputImagemProduto.addEventListener('change', function() {
+                const arquivo = this.files[0];
+
+                if (!arquivo) return;
+
+                if (!['image/jpeg', 'image/png', 'image/webp'].includes(arquivo.type)) {
+                    alert('Selecione uma imagem válida!');
+                    this.value = '';
+                    return;
+                }
+
+                previewProduto.src = URL.createObjectURL(arquivo);
+            });
+        }
+
+        const inputEditarImagemProduto = document.getElementById('editarImg');
+        const previewEditarProduto = document.getElementById('previewEditarProduto');
+
+        if (inputEditarImagemProduto && previewEditarProduto) {
+            inputEditarImagemProduto.addEventListener('change', function() {
+                const arquivo = this.files[0];
+
+                if (!arquivo) return;
+
+                if (!['image/jpeg', 'image/png', 'image/webp'].includes(arquivo.type)) {
+                    alert('Selecione uma imagem válida!');
+                    this.value = '';
+                    return;
+                }
+
+                previewEditarProduto.src = URL.createObjectURL(arquivo);
+            });
+        }
     </script>
 </body>
 </html>

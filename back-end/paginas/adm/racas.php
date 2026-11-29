@@ -162,11 +162,13 @@
         $stmt = $pdo->prepare($select_racas);
         $stmt->execute();
         $racas = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $qntd_racas = count($racas);
 
         $select_especie = 'select * from especie order by id_especie;';
         $stmt = $pdo->prepare($select_especie);
         $stmt->execute();
         $especies = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $qntd_especies = count($especies);
 
         $select_porte = 'select * from porte order by id_porte;';
         $stmt = $pdo->prepare($select_porte);
@@ -183,24 +185,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../../front-end/css/main.css">
+    <link rel="stylesheet" href="../../../front-end/css/pages/adm.css">
     <link rel="shortcut icon" href="../../../front-end/img/logos/favicon.ico" type="image/x-icon"> 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <title>Pettisco - Raças e Espécies</title>
+    <style>
+        .abrirEditarRaca {
+            border: none;
+            border-radius: 7px;
+            padding: 8px 13px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            background-color: var(--azul);
+        }
+
+        .abrirEditarRaca:hover {
+            background-color: #185563;
+        }
+
+        .abrirEditarEspecie {
+            border: none;
+            border-radius: 7px;
+            padding: 8px 13px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            background-color: var(--azul);
+        }
+
+        .abrirEditarEspecie:hover {
+            background-color: #185563;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>
-            Central de Raças e Espécies
-        </h1>
+    <header class="titulo-admin">
+        <h1>Central de Raças e Espécies</h1>
     </header>
     <main>
-        <section>
-            <button id="abrirModal">Cadastrar Raça +</button>
+        <section class="acoes-admin">
+            <button id="abrirModal" class="btn-cadastrar">Cadastrar Raça +</button>
         </section>
-        <dialog id="modal">
-            <button id="fecharModal">X</button>
-            <h3>Cadastre uma raça:</h3>
-            <form action="#" method="POST">
+        <p class="quantidade-admin">
+            <?= htmlspecialchars($qntd_racas) ?> Raças cadastradas
+        </p>
+        <dialog id="modal" class="modal-admin">
+            <button id="fecharModal" class="fechar-modal">X</button>
+            <h2>Cadastre uma raça:</h2>
+            <form action="#" method="POST" class="form-admin">
                 <label for="nome_raca">Digite o nome:</label><br>
                 <input type="text" id="nome_raca" name="nome_raca" required><br>
 
@@ -228,8 +265,8 @@
             </form>
         </dialog>
 
-        <section>
-            <table>
+        <section class="tabela-container">
+            <table class="tabela-admin">
                 <h3>Raças:</h3>
                 <thead>
                     <tr>
@@ -252,7 +289,7 @@
                             <td>
                                 <form action="#" method="POST">
                                     <input type="hidden" name="id_raca" value="<?= $raca['id_raca'] ?>">
-                                    <button type="submit" name="excluir_raca">Excluir</button>
+                                    <button type="submit" name="excluir_raca" class="btn-excluir">Excluir</button>
                                 </form>
                             </td>
                             <td>
@@ -271,16 +308,16 @@
         </section>
 
         <section>
-            <dialog id="modalEditarRaca">
-                <button type="button" id="fecharEditarRaca">X</button>
-                <h3>Edite a raça:</h3>
-                <form action="#" method="POST">
+            <dialog id="modalEditarRaca" class="modal-admin">
+                <button type="button" id="fecharEditarRaca" class="fechar-modal">X</button>
+                <h2>Edite a raça:</h2>
+                <form action="#" method="POST" class="form-admin">
                     <input type="hidden" id="editarIdRaca" name="id_raca">
 
                     <label for="nome">Digite o nome:</label><br>
-                    <input type="text" id="editarNomeRaca" name="novo_nome" required><br>
+                    <input type="text" id="editarNomeRaca" name="novo_nome" required>
 
-                    <label for="editarSelectEspecie">Espécie do animal:</label><br>
+                    <label for="editarSelectEspecie">Espécie do animal:</label>
                     <select name="novo_id_especie" id="editarSelectEspecie" required>
                         <option value="">Selecione uma espécie</option>
                         <?php foreach ($especies as $especie): ?>
@@ -288,7 +325,7 @@
                                 <?= htmlspecialchars($especie['nome_especie']) ?>
                             </option>
                         <?php endforeach; ?>
-                    </select><br>
+                    </select>
 
                     <label for="porte">Porte do animal:</label><br>
                     <select name="novo_id_porte" id="editarPorte" required>
@@ -298,32 +335,33 @@
                                 <?= htmlspecialchars($porte['nome_porte']) ?>
                             </option>
                         <?php endforeach; ?>
-                    </select><br><br>
+                    </select>
 
                     <input type="submit" name="editar" value="Salvar">
                 </form>
             </dialog>
         </section>
 
-        <br><br>
-
                         <!--Inicio parte da especie-->
-        <section>
-            <button id="abrirCadastroEspecie">Cadastrar Espécie +</button>
+        <section class="acoes-admin">
+            <button id="abrirCadastroEspecie" class="btn-cadastrar">Cadastrar Espécie +</button>
         </section>
-        <dialog id="cadastroEspecie">
-            <button id="fecharCadastroEspecie">X</button>
-            <h3>Cadastre uma espécie:</h3>
-            <form action="#" method="POST">
-                <label for="nome_especie">Digite o nome:</label><br>
-                <input type="text" id="nome_especie" name="nome_especie" required><br><br>
+        <p class="quantidade-admin">
+            <?= htmlspecialchars($qntd_especies)?> Espécies cadastradas
+        </p>
+        <dialog id="cadastroEspecie" class="modal-admin">
+            <button id="fecharCadastroEspecie" class="fechar-modal">X</button>
+            <h2>Cadastre uma espécie:</h2>
+            <form action="#" method="POST" class="form-admin">
+                <label for="nome_especie">Digite o nome:</label>
+                <input type="text" id="nome_especie" name="nome_especie" required>
 
                 <input type="submit" name="cadastrar_especie" value="Cadastrar">
             </form>
         </dialog>
-        <br>
-        <section>
-            <table>
+
+        <section class="tabela-container">
+            <table class="tabela-admin">
                 <h3>Espécies:</h3>
                 <thead>
                     <tr>
@@ -342,7 +380,7 @@
                             <td>
                                 <form action="#" method="POST">
                                     <input type="hidden" name="id_especie" value="<?= $especie['id_especie'] ?>">
-                                    <button type="submit" name="excluir_especie">Excluir</button>
+                                    <button type="submit" name="excluir_especie" class="btn-excluir">Excluir</button>
                                 </form>
                             </td>
                             <td>
@@ -358,22 +396,20 @@
             </table>
         </section>
         
-        <!--fazer editar da especie-->
         <section>
-            <dialog id="editarEspecie">
-                <button id="fecharEditarEspecie">X</button>
-                <h3>Edite a espécie:</h3>
-                <form action="#" method="POST">
+            <dialog id="editarEspecie" class="modal-admin">
+                <button id="fecharEditarEspecie" class="fechar-modal">X</button>
+                <h2>Edite a espécie:</h2>
+                <form action="#" method="POST" class="form-admin">
                     <input type="hidden" id="editarIdEspecie" name="id_especie">
 
-                    <label for="editarNomeEspecie">Digite o nome:</label><br>
-                    <input type="text" id="editarNomeEspecie" name="novo_nome_especie" required><br><br>
+                    <label for="editarNomeEspecie">Digite o nome:</label>
+                    <input type="text" id="editarNomeEspecie" name="novo_nome_especie" required>
 
                     <input type="submit" name="editar_especie" value="Salvar">
                 </form>
             </dialog>
         </section>
-        
     </main>
     <script>
         lucide.createIcons();
