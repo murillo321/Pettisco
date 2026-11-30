@@ -305,6 +305,9 @@
             <p><?= htmlspecialchars($usuario['email']) ?></p>
             <p>CPF: <?= htmlspecialchars($usuario['cpf']) ?></p>
             <button id="abrirModal" class="botao-configurar" type="button">Configurar Perfil</button>
+            <form action="../funcoes/logout.php" method="post" class="form-sair">
+                <button type="submit">Sair</button>
+            </form>
 
             <dialog id="modal">
                 <button type="button" id="fecharModal" class="fechar-modal">X</button>

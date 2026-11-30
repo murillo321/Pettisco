@@ -90,6 +90,10 @@ main input[type="submit"]:hover {
     margin: 5px 0;
 }
 
+.form-sair {
+    margin-top: var(--espaco-padrao);
+}
+
 dialog {
     width: var(--largura-modal);
     max-width: 90%;
