@@ -108,6 +108,5 @@
 </main>
 <?php require_once __DIR__ . '/../componentes/footer.php'; ?>
 <script src="../../front-end/js/home.js"></script>
->>>>>>> gabriel
 </body>
 </html>
