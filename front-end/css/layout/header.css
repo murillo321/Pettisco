@@ -158,6 +158,85 @@
     outline: 3px solid var(--azul);
     outline-offset: -4px;
 }
+/* Resultados da busca */
+.site-header-busca {
+    position: relative;
+}
+
+.busca-resultados {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    max-height: 380px;
+    overflow-y: auto;
+    background: var(--beje-claro);
+    border: 1px solid var(--outrobeje);
+    border-radius: 14px;
+    box-shadow: 0 5px 15px #0003;
+    z-index: 1000;
+}
+
+/* Produto encontrado */
+.busca-produto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: var(--cinza);
+    text-decoration: none;
+    border-bottom: 1px solid var(--outrobeje);
+    transition: background .2s;
+}
+
+.busca-produto:last-child {
+    border-bottom: none;
+}
+
+.busca-produto:hover {
+    background: var(--outrobeje);
+}
+
+/* Foto do produto */
+.busca-produto img {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--branco);
+}
+
+/* Informações do produto */
+.busca-produto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.busca-produto-info p {
+    margin: 0;
+    color: var(--azul);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.busca-produto-info span {
+    color: var(--outrolaranja);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Nenhum produto encontrado */
+.busca-sem-resultados {
+    padding: 18px;
+    margin: 0;
+    text-align: center;
+    color: var(--cinza);
+    font-size: 14px;
+}
 
 @media (max-width: 1100px) {
     .site-header-conteudo {
