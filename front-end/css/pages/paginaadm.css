@@ -1,0 +1,28 @@
+body {
+    display: grid;
+    grid-template-columns: 1fr 6fr;
+    min-height: 100vh;
+}
+nav {
+    display: flex;
+    align-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--branco);
+    padding-top: 20px;
+    align-self: stretch;
+}
+
+nav a {
+    text-decoration: none;
+    text-align: start;
+    padding: 20px;
+}
+nav img {
+    margin-bottom: 20px;
+}
+
+.ativo {
+    background-color: var(--laranja);
+    color: var(--azul);
+}

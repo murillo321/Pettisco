@@ -1,12 +1,19 @@
 <?php
-    //session_start();
-    //verificar id do user e se é adm
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $idUser = $_SESSION['id_user'] ?? null;
 
     require_once(__DIR__ . '/../../funcoes/conexao.php');
+    require_once('../../funcoes/funcoesadm.php');
+
+    verificaradm($pdo, $idUser);
 
     if(isset($_POST['cadastrar'])){
         $nome = $_POST['nome'];
         $descricao = $_POST['descricao'];
+        $resumo_descricao = $_POST['resumo_descricao'];
         $qntd = $_POST['qntd'];
         $preco_venda = $_POST['preco_venda'];
         $preco_custo = $_POST['preco_custo'];
@@ -41,17 +48,18 @@
             exit;
         }
 
-        if(empty($nome) || empty($descricao) || empty($qntd) || empty($preco_venda) || empty($preco_custo) || empty($tipo) || empty($id_categoria) || empty($img)){
+        if(empty($nome) || empty($descricao) || empty($resumo_descricao) || empty($qntd) || empty($preco_venda) || empty($preco_custo) || empty($tipo) || empty($id_categoria) || empty($img)){
             echo '<script>alert("Preencha todos os campos!")</script>';
             exit;
         }
         
         try{
-            $insert = "insert into produtos (nome,descricao,quantidade,preco_venda,preco_custo,tipo,id_categoria,img_url) values (:nome, :descricao, :qntd, :preco_venda, :preco_custo, :tipo, :id_categoria, :img_url);";
+            $insert = "insert into produtos (nome,descricao,resumo_descricao,quantidade,preco_venda,preco_custo,tipo,id_categoria,img_url) values (:nome, :descricao, :resumo_descricao, :qntd, :preco_venda, :preco_custo, :tipo, :id_categoria, :img_url);";
             $stmt = $pdo->prepare($insert);
             $stmt->execute([
                 ':nome' => $nome,
                 ':descricao' => $descricao,
+                ':resumo_descricao' => $resumo_descricao,
                 ':qntd' => $qntd,
                 ':preco_venda' => $preco_venda,
                 ':preco_custo' => $preco_custo,
@@ -60,7 +68,7 @@
                 ':img_url' => $img_url
             ]);
 
-            header('location:produtos.php');
+            header('Location: adm.php?aba=Produtos');
 
         } catch (PDOException $e){
             echo 'Erro ao inserir: '. $e->getMessage();
@@ -88,7 +96,7 @@
                 }
             }
 
-            header('Location: produtos.php');
+            header('Location: adm.php?aba=Produtos');
             exit;
 
         } catch (PDOException $e) {
@@ -100,6 +108,7 @@
         $id_produto = $_POST['id_produto'];
         $nome = $_POST['novo_nome'];
         $descricao = $_POST['nova_descricao'];
+        $resumo_descricao = $_POST['novo_resumo_descricao'];
         $qntd = $_POST['nova_qntd'];
         $preco_custo = $_POST['novo_preco_custo'];
         $preco_venda = $_POST['novo_preco_venda'];
@@ -140,13 +149,6 @@
 
                 $pastaDestino = __DIR__ . '/../../../front-end/img/produtos/';
 
-                /*if (move_uploaded_file($_FILES['img']['tmp_name'], $caminhoNovaImagem)) {
-                    $novaImagem = 'img/produtos/' . $nomeImagem;
-                } else {
-                    echo '<script>alert("Erro ao salvar a imagem!");</script>';
-                    exit;
-                }*/
-
                 if (move_uploaded_file($_FILES['img']['tmp_name'],$pastaDestino . $nomeImagem)) {
                     $img_url = 'img/produtos/' . $nomeImagem;
                 } else {
@@ -162,6 +164,7 @@
             $img_url = $novaImagem ?? $produtoAtual['img_url'];
 
             $update = "update produtos set nome = :nome, descricao = :descricao,
+                        resumo_descricao = :resumo_descricao,
                         quantidade = :qntd, preco_custo = :preco_custo, preco_venda = :preco_venda,
                         tipo = :tipo, id_categoria = :id_categoria, ativo = :ativo, img_url = :img_url
                         where id_produto = :id_produto";
@@ -169,6 +172,7 @@
             $stmt->execute([
                 ':nome' => $nome,
                 ':descricao' => $descricao,
+                ':resumo_descricao' => $resumo_descricao,
                 ':qntd' => $qntd,
                 ':preco_custo' => $preco_custo,
                 ':preco_venda' => $preco_venda,
@@ -188,7 +192,7 @@
                 }
             }
 
-            header('Location: produtos.php');
+            header('Location: adm.php?aba=Produtos');
             exit;
 
         } catch (PDOException $e) {
@@ -204,6 +208,7 @@
         $stmt = $pdo->prepare($select_produtos);
         $stmt->execute();
         $produtos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $qntd_produtos = count($produtos);
 
         $select_categorias = "select id_categoria, nome_categoria from categoria where ativo = 1 order by nome_categoria;";
         $stmt = $pdo->prepare($select_categorias);
@@ -220,44 +225,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../front-end/css/main.css">
+    <link rel="stylesheet" href="../../../front-end/css/pages/adm.css">
+    <link rel="shortcut icon" href="../../../front-end/img/logos/favicon.ico" type="image/x-icon"> 
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <title>Pettisco - Produtos</title>
+    <style>
+        .img-produto{
+            border-radius: 10px;
+        }
+
+        #previewProduto {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid var(--azul);
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>
-            Central de Produtos
-        </h1>
+    <header class="titulo-admin">
+        <h1>Central de Produtos</h1>
     </header>
     <main>
-        <section>
-            <button id="abrirModal">Cadastrar Produtos +</button>
+        <section class="acoes-admin">
+            <button id="abrirModal" class="btn-cadastrar">Cadastrar Produtos +</button>
         </section>
-        <dialog id="modal">
-            <button id="fecharModal">X</button>
+        <p class="quantidade-admin">
+            <?= htmlspecialchars($qntd_produtos) ?> Produtos cadastrados
+        </p>
+        <dialog id="modal" class="modal-admin">
+            <button id="fecharModal" class="fechar-modal">X</button>
             <h3>Cadastre um produto</h3>
-            <form action="#" method="POST" enctype="multipart/form-data">
-                <label for="img">Selecione uma imagem:</label><br><!--mostrar pré visualização da img com js-->
-                <input type="file" name="img" id="img" accept="image/png, image/jpeg, image/webp" required><br>
+            <form action="#" method="POST" enctype="multipart/form-data" class="form-admin">
+                <section class="campo-imagem">
+                    <label for="img">
+                        <img src="../../../front-end/img/produtos/produto-sem-foto.png" id="previewProduto" alt="Pré-visualização do produto">
+                    </label>
+                    <input type="file" name="img" id="img" accept="image/png, image/jpeg, image/webp" required>
+                    <label for="img" class="btn-imagem">
+                        <i data-lucide="image-plus"></i>
+                        Selecionar imagem
+                    </label>
+                </section>
 
-                <label for="nome">Digite um nome:</label><br>
-                <input type="text" id="nome" name="nome" required><br>
+                <label for="nome">Digite um nome:</label>
+                <input type="text" id="nome" name="nome" required>
 
-                <label for="descricao">Digite a descrição:</label><br>
-                <input type="textarea" id="descricao" name="descricao" required><br>
+                <label for="descricao">Digite a descrição:</label>
+                <textarea id="descricao" name="descricao" required></textarea>
 
-                <label for="qntd">Digite a quantidade:</label><br>
-                <input type="number" id="qntd" name="qntd" required><br>
+                <label for="resumo_descricao">Digite um resumo da descrição:</label>
+                <input type="text" id="resumo_descricao" name="resumo_descricao" required>
 
-                <label for="preco_custo">Digite o custo:</label><br><!--talvez fazer um js maneiro pra deixar como money-->
-                <input type="number" step="0.01" id="preco_custo" name="preco_custo" required><br>
+                <label for="qntd">Digite a quantidade:</label>
+                <input type="number" id="qntd" name="qntd" required>
 
-                <label for="preco_venda">Digite o preço de venda:</label><br><!--talvez fazer um js maneiro pra deixar como money-->
-                <input type="number" step="0.01" id="preco_venda" name="preco_venda" required><br>
+                <label for="preco_custo">Digite o custo:</label>
+                <input type="number" step="0.01" id="preco_custo" name="preco_custo" required>
 
-                <label for="tipo">Digite o tipo:</label><br>
-                <input type="text" id="tipo" name="tipo" required><br>
+                <label for="preco_venda">Digite o preço de venda:</label>
+                <input type="number" step="0.01" id="preco_venda" name="preco_venda" required>
 
-                <label for="categoria">Categoria do produto:</label><br>
+                <label for="tipo">Digite o tipo:</label>
+                <input type="text" id="tipo" name="tipo" required>
+
+                <label for="categoria">Categoria do produto:</label>
                 <select name="id_categoria" id="categoria" required>
                     <option value="">Selecione uma categoria</option>
                     <?php foreach ($categorias as $categoria): ?>
@@ -265,20 +300,21 @@
                             <?= htmlspecialchars($categoria['nome_categoria']) ?>
                         </option>
                     <?php endforeach; ?>
-                </select><br><br>
+                </select>
 
                 <input type="submit" name="cadastrar" value="Cadastrar">
             </form>
         </dialog>
         <br>
-        <section>
-            <table>
+        <section class="tabela-container">
+            <table class="tabela-admin">
                 <thead>
                     <tr>
                         <td>ID</td>
                         <td>Imagem</td>
                         <td>Nome</td>
                         <td>Descrição</td>
+                        <td>Resumo da Descrição</td>
                         <td>Quantidade</td>
                         <td>Custo</td>
                         <td>Preço de Venda</td>
@@ -303,9 +339,16 @@
                     ?>
                         <tr>
                             <td> <?= htmlspecialchars($produto['id_produto']) ?> </td>
-                            <td> <img src="../../../front-end/<?= htmlspecialchars($produto['img_url']) ?>" alt="Foto do produto <?= $produto['nome'] ?>"> </td>
+                            <td>
+                                <?php if($produto['img_url'] == null): ?>
+                                    <img class="img-produto" src="../../../front-end/img/produtos/produto-sem-foto.png">
+                                <?php else:?>
+                                   <img class="img-produto" src="../../../front-end/<?= htmlspecialchars($produto['img_url']) ?>" alt="Foto do produto <?= $produto['nome'] ?>">
+                                <?php endif; ?>
+                            </td>
                             <td> <?= htmlspecialchars($produto['nome']) ?> </td>
                             <td> <?= htmlspecialchars($produto['descricao']) ?> </td>
+                            <td> <?= htmlspecialchars($produto['resumo_descricao'] ?? 'Produto sem descrição') ?> </td>
                             <td> <?= htmlspecialchars($produto['quantidade']) ?> </td>
                             <td>R$ <?= number_format($produto['preco_custo'], 2, ',', '.') ?> </td>
                             <td>R$ <?= number_format($produto['preco_venda'], 2, ',', '.') ?> </td>
@@ -316,7 +359,7 @@
                             <td>
                                 <form action="#" method="POST">
                                     <input type="hidden" name="id_produto" value="<?= $produto['id_produto'] ?>">
-                                    <button type="submit" name="excluir">Excluir</button>
+                                    <button type="submit" name="excluir" class="btn-excluir">Excluir</button>
                                 </form>
                             </td>
                             <td>
@@ -324,6 +367,7 @@
                                     data-id="<?= htmlspecialchars($produto['id_produto']) ?>"
                                     data-nome="<?= htmlspecialchars($produto['nome']) ?>"
                                     data-descricao="<?= htmlspecialchars($produto['descricao']) ?>"
+                                    data-resumo="<?= htmlspecialchars($produto['resumo_descricao']) ?>"
                                     data-qntd="<?= htmlspecialchars($produto['quantidade']) ?>"
                                     data-custo="<?= htmlspecialchars($produto['preco_custo']) ?>"
                                     data-venda="<?= htmlspecialchars($produto['preco_venda']) ?>"
@@ -339,20 +383,35 @@
             </table>
         </section>
         <section>
-            <dialog id="modalEditar">
-                <button type="button" id="fecharEditar">X</button>
+            <dialog id="modalEditar" class="modal-admin">
+                <button type="button" id="fecharEditar" class="fechar-modal">X</button>
                 <h3>Editar produtos</h3>
-                <form action="#" method="POST" enctype="multipart/form-data">
+                <form action="#" method="POST" enctype="multipart/form-data" class="form-admin">
                     <input type="hidden" name="id_produto" id="editarId">
 
-                    <label for="img">Selecione uma imagem:</label><br><!--mostrar pré visualização da img com js-->
-                    <input type="file" name="img" id="img" accept="image/png, image/jpeg, image/webp"><br>
+                    <section class="campo-imagem">
+                        <label for="editarImg">
+                            <?php if($produto['img_url'] == null): ?>
+                                <img id="previewEditarProduto" class="img-produto" src="../../../front-end/img/produtos/produto-sem-foto.png">
+                            <?php else:?>
+                               <img id="previewEditarProduto" class="img-produto" src="../../../front-end/<?= htmlspecialchars($produto['img_url']) ?>" alt="Foto do produto <?= $produto['nome'] ?>">
+                            <?php endif; ?>
+                        </label>
+                        <input type="file" name="img" id="editarImg" accept="image/png, image/jpeg, image/webp" required>
+                        <label for="editarImg" class="btn-imagem">
+                            <i data-lucide="image-plus"></i>
+                            Selecionar imagem
+                        </label>
+                    </section>
 
                     <label for="editarNome">Digite um nome:</label><br>
                     <input type="text" id="editarNome" name="novo_nome" required><br>
 
                     <label for="editarDescricao">Digite a descrição:</label><br>
-                    <input type="textarea" id="editarDescricao" name="nova_descricao" required><br>
+                    <textarea id="editarDescricao" name="nova_descricao" required></textarea><br>
+
+                    <label for="editarResumo_descricao">Digite um resumo da descrição:</label><br>
+                    <input type="text" id="editarResumo_descricao" name="novo_resumo_descricao" required><br>
 
                     <label for="editarQntd">Digite a quantidade:</label><br>
                     <input type="number" id="editarQntd" name="nova_qntd" required><br>
@@ -389,6 +448,8 @@
         
     </main>
     <script>
+        lucide.createIcons();
+
         const btnAbrirModal = document.getElementById('abrirModal');
         const modal = document.getElementById('modal');
         const btnFecharModal = document.getElementById('fecharModal');
@@ -404,6 +465,7 @@
                 document.getElementById('editarId').value = btn.dataset.id;
                 document.getElementById('editarNome').value = btn.dataset.nome;
                 document.getElementById('editarDescricao').value = btn.dataset.descricao;
+                document.getElementById('editarResumo_descricao').value = btn.dataset.resumo;
                 document.getElementById('editarQntd').value = btn.dataset.qntd;
                 document.getElementById('editarCusto').value = btn.dataset.custo;
                 document.getElementById('editarVenda').value = btn.dataset.venda;
@@ -416,6 +478,44 @@
         });
 
         btnFecharEditar.addEventListener('click', () => modalEditar.close());
+
+        const inputImagemProduto = document.getElementById('img');
+        const previewProduto = document.getElementById('previewProduto');
+
+        if (inputImagemProduto && previewProduto) {
+            inputImagemProduto.addEventListener('change', function() {
+                const arquivo = this.files[0];
+
+                if (!arquivo) return;
+
+                if (!['image/jpeg', 'image/png', 'image/webp'].includes(arquivo.type)) {
+                    alert('Selecione uma imagem válida!');
+                    this.value = '';
+                    return;
+                }
+
+                previewProduto.src = URL.createObjectURL(arquivo);
+            });
+        }
+
+        const inputEditarImagemProduto = document.getElementById('editarImg');
+        const previewEditarProduto = document.getElementById('previewEditarProduto');
+
+        if (inputEditarImagemProduto && previewEditarProduto) {
+            inputEditarImagemProduto.addEventListener('change', function() {
+                const arquivo = this.files[0];
+
+                if (!arquivo) return;
+
+                if (!['image/jpeg', 'image/png', 'image/webp'].includes(arquivo.type)) {
+                    alert('Selecione uma imagem válida!');
+                    this.value = '';
+                    return;
+                }
+
+                previewEditarProduto.src = URL.createObjectURL(arquivo);
+            });
+        }
     </script>
 </body>
 </html>

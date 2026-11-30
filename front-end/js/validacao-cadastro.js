@@ -36,8 +36,8 @@ function validarSenha() {
 
     const temMinusculo = caracteresMinusculos.some(char => valor.includes(char));
     const temMaiusculo = caracteresMaiusculos.some(char => valor.includes(char));
-    const temNumero = verNumeros.some(char => valor.includes(char));
-    const temEspecial = verEspeciais.some(char => valor.includes(char));
+    const temNumero    = verNumeros.some(char => valor.includes(char));
+    const temEspecial  = verEspeciais.some(char => valor.includes(char));
 
     if (valor.length < 8) {
         quantidade.style.color = "red";

@@ -1,10 +1,16 @@
 <?php
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $idUser = $_SESSION['id_user'] ?? null;
+
     require_once('../../funcoes/conexao.php');
     require('../../funcoes/funcoesadm.php');
+
     session_start();
     $id_user = $_SESSION['id_user'];
     verificaradm($pdo, $id_user);
-
     $sql = $pdo->query("SELECT id_user, username, cpf, email, foto_url FROM user WHERE adm = true AND cpf != '676.767.676-67' ORDER BY username ASC");
     $adm = $sql->fetchAll(PDO::FETCH_ASSOC);
 
@@ -31,7 +37,6 @@
             exit;
         }
     }
-
     $token = '';
     if (isset($_GET['token'])) {
         $token = $_GET['token'];

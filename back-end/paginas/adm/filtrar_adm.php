@@ -2,7 +2,9 @@
 require_once('../../funcoes/conexao.php');
 require('../../funcoes/funcoesadm.php');
 session_start();
-
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
 $id_user = $_SESSION['id_user'];
 verificaradm($pdo, $id_user);
 

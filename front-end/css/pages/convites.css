@@ -1,0 +1,123 @@
+
+.painel-convites {
+    width: min(1200px, 92%);
+    margin: 40px auto;
+}
+.titulo-convites {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.titulo-convites h1 {
+    color: var(--azul);
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+.titulo-convites p {
+    color: var(--cinza);
+}
+.voltar-convites {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: var(--azul);
+    color: var(--branco);
+    text-decoration: none;
+    transition: .2s;
+    white-space: nowrap;
+}
+.voltar-convites:hover {
+    opacity: .85;
+}
+.tabela-convites-container {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--branco);
+    border: 1px solid var(--outrobeje);
+    border-radius: 12px;
+}
+.tabela-convites {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+.tabela-convites thead {
+    background: var(--beje);
+}
+.tabela-convites th {
+    color: var(--azul);
+    font-weight: 600;
+    padding: 18px 20px;
+    white-space: nowrap;
+}
+.tabela-convites td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--outrobeje);
+    color: var(--cinza);
+}
+.tabela-convites tbody tr:last-child td {
+    border-bottom: none;
+}
+.tabela-convites tbody tr:hover {
+    background: var(--beje-claro);
+}
+.token-convite {
+    font-family: monospace;
+    font-size: .9rem;
+    word-break: break-all;
+}
+.status-convite {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: .85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.status-convite.pendente {
+    background: #fff0d5;
+    color: #946000;
+}
+.status-convite.utilizado {
+    background: #dcefe5;
+    color: #27633e;
+}
+.status-convite.expirado {
+    background: #f1e1df;
+    color: #93443b;
+}
+.cancelar-convite {
+    color: #b63830;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .2s;
+}
+.cancelar-convite:hover {
+    text-decoration: underline;
+}
+.acao-indisponivel {
+    color: var(--cinza);
+}
+.nenhum-convite {
+    text-align: center;
+    padding: 35px !important;
+    color: var(--cinza);
+}
+@media (max-width: 700px) {
+    .painel-convites {
+        margin: 25px auto;
+    }
+    .titulo-convites {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .titulo-convites h1 {
+        font-size: 1.5rem;
+    }
+    .tabela-convites th,
+    .tabela-convites td {
+        padding: 13px;
+        font-size: .9rem;
+    }
+}

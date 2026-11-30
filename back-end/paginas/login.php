@@ -77,7 +77,7 @@
                         $_SESSION['cadastro_concluido'] = true;
                         $_SESSION['id_user'] = $dadosCpf['id_user'];
                         if($dadosCpf['adm'] == true) {
-                            $_SESSION['adm'] == true;
+                            $_SESSION['adm'] = true;
                             header('Location:/adm/adm.php');
                         } else{
                             header('Location: home.php');
