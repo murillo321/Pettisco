@@ -1,0 +1,133 @@
+:root {
+    --agendar-azul: #0b3f4b;
+    --agendar-laranja: #ff8000;
+    --agendar-bege: #f5f0e9;
+    --agendar-borda: #e4ddd5;
+}
+
+
+body {
+    background: var(--agendar-bege);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--agendar-azul);
+}
+
+.container-agendar {
+    width: min(900px, 92%);
+    margin: 40px auto;
+}
+.container-agendar h1 {
+    margin-bottom: 12px;
+    color: var(--agendar-azul);
+}
+.subtitulo-agendar {
+    margin-bottom: 28px;
+}
+.painel-agendar {
+    background: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .07);
+}
+.resumo-horario {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+.resumo-horario div {
+    background: var(--agendar-bege);
+    border-radius: 10px;
+    padding: 15px 20px;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.resumo-horario span {
+    font-size: 14px;
+}
+.resumo-horario strong {
+    font-size: 18px;
+}
+.form-agendar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.campo-agendar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.campo-agendar label {
+    font-weight: bold;
+}
+.campo-agendar select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--agendar-borda);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--agendar-azul);
+    font-size: 15px;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+}
+.campo-agendar select:focus {
+    border: 2px solid var(--agendar-laranja);
+    box-shadow: 0 0 0 3px rgba(255, 128, 0, .18);
+}
+.botao-agendar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    background: var(--agendar-laranja);
+    color: #fff;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: filter .2s, transform .2s;
+    width: fit-content;
+}
+.botao-agendar:hover {
+    filter: brightness(.96);
+    transform: translateY(-1px);
+}
+.mensagem-erro {
+    padding: 14px;
+    background: #f9e3df;
+    color: #a33d30;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+.mensagem-sucesso {
+    text-align: center;
+}
+.mensagem-sucesso h2 {
+    color: var(--agendar-azul);
+    margin-bottom: 15px;
+}
+.mensagem-sucesso .botao-agendar {
+    margin-top: 15px;
+}
+@media (max-width: 600px) {
+    .container-agendar {
+        margin: 25px auto;
+    }
+    .painel-agendar {
+        padding: 20px;
+    }
+    .resumo-horario div {
+        flex: 1;
+    }
+    .botao-agendar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
