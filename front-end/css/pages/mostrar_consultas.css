@@ -1,0 +1,112 @@
+body {
+    background: var(--beje);
+    color: var(--azul);
+    font-family: Arial, Helvetica, sans-serif;
+}
+.pagina-consultas {
+    padding: 28px 2.5%;
+}
+.titulo-pagina {
+    margin-bottom: 26px;
+}
+.titulo-pagina h1 {
+    font-size: 30px;
+    color: var(--azul);
+    margin: 0 0 22px;
+}
+.titulo-pagina p {
+    font-size: 16px;
+    margin: 0;
+}
+.painel-consultas {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 9px rgba(0, 0, 0, .08);
+    overflow: hidden;
+}
+.tabela-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+.tabela-consultas {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    text-align: center;
+}
+.tabela-consultas thead {
+    background: var(--azul);
+    color: #fff;
+}
+.tabela-consultas th {
+    padding: 17px 12px;
+    font-weight: 400;
+    font-size: 16px;
+    white-space: nowrap;
+}
+.tabela-consultas td {
+    padding: 13px 10px;
+    height: 100px;
+    border-bottom: 1px solid var(--beje);
+    font-size: 16px;
+    white-space: nowrap;
+}
+.tabela-consultas tbody tr:last-child td {
+    border-bottom: none;
+}
+.botao-excluir {
+    display: inline-block;
+    padding: 11px 15px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: filter .2s, transform .2s;
+}
+.botao-excluir {
+    background: #c94c3c;
+}
+.botao-excluir:hover {
+    filter: brightness(.92);
+    transform: translateY(-1px);
+}
+.botao-desabilitado {
+    background: #363636;
+    display: inline-block;
+    padding: 11px 15px;
+    border: 0;
+    border-radius: 8px;
+    color: #9b9b9b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+.status {
+    display: inline-block;
+    padding: 8px 11px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.status-agendado {
+    background: #e1f3e7;
+    color: #267044;
+}
+.status-outro {
+    background: #f1e9e4;
+    color: #765a4e;
+}
+.sem-consultas {
+    padding: 35px !important;
+    color: #777;
+}
+@media (max-width: 700px) {
+    .pagina-consultas {
+        padding: 22px 4%;
+    }
+    .titulo-pagina h1 {
+        font-size: 25px;
+    }
+}
