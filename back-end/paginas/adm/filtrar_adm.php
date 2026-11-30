@@ -9,24 +9,16 @@
     require('../../funcoes/funcoesadm.php');
     verificaradm($pdo, $idUser);
 
-    header('Content-Type: application/json; charset=utf-8');
-    $ordem = $_GET['ordem'];
 
-    switch ($ordem) {
-        case 'nome_desc':
-            $ordenar = 'username desc';
-            break;
-        case 'data_asc':
-            $ordenar = 'criado_em asc';
-            break;
-        case 'data_desc':
-            $ordenar = 'criado_em desc';
-            break;
-        default:
-            $ordenar = 'username asc';
-            break;
-    }
-
-    $sql = $pdo->query('select id_user, username, cpf, email, foto_url from user where adm = true and cpf != "676.767.676-67" order by '.$ordenar.';');
-    $adms = $sql->fetchAll(PDO::FETCH_ASSOC);
-    echo json_encode($adms);
+$ordem = $_GET['ordem'] ?? 'nome_asc';
+$ordenacoes = [
+    'nome_asc' => 'username ASC',
+    'nome_desc' => 'username DESC',
+    'data_asc' => 'criado_em ASC',
+    'data_desc' => 'criado_em DESC'
+];
+$orderBy = $ordenacoes[$ordem] ?? $ordenacoes['nome_asc'];
+$sql = $pdo->query("SELECT id_user, username, cpf, email, foto_url FROM user WHERE adm = true AND cpf != '676.767.676-67' ORDER BY $orderBy");
+header('Content-Type: application/json; charset=utf-8');
+echo json_encode($sql->fetchAll(PDO::FETCH_ASSOC));
+?>
